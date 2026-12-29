@@ -1,0 +1,32 @@
+name: Feature request
+description: Suggest an improvement for Lambda23 Notia (theme)
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the idea! I try to keep Lambda23 Notia as native,
+        elegant and invisible as possible, and never in your way —
+        requests that fit that shape are the most likely to land.
+        (Covers, icons, block handles and other behaviour live in the
+        companion plugin, not the theme.)
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem / motivation
+      description: What are you trying to do, and what gets in the way today?
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed solution
+      description: How should it look? A screenshot or a reference to the look you mean helps.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: CSS snippets or workarounds you use today, or other designs you thought about.

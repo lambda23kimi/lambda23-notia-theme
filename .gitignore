@@ -1,0 +1,19 @@
+# npm
+node_modules
+
+# Build output (goes to GitHub Releases, not the repo)
+main.js
+*.map
+
+# Obsidian runtime state
+data.json
+
+# Internal docs (never in the public repo; files already tracked
+# in the private dev repo stay tracked — force-add new ones there)
+docs/
+
+# OS / editor
+.DS_Store
+.vscode
+*.iml
+.idea

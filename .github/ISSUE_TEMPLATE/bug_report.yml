@@ -1,0 +1,111 @@
+name: Bug report
+description: Report a problem with Lambda23 Notia (theme)
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting! Please fill in the versions, platform and
+        mode below — most theme issues depend on them, and it saves a
+        round of questions.
+  - type: input
+    id: obsidian-version
+    attributes:
+      label: Obsidian version
+      description: Settings → About → Version (for example 1.9.0).
+      placeholder: "1.9.0"
+    validations:
+      required: true
+  - type: input
+    id: theme-version
+    attributes:
+      label: Theme version
+      description: Settings → Appearance → Themes → Lambda23 Notia (for example 0.5.28).
+      placeholder: "0.5.28"
+    validations:
+      required: true
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform
+      options:
+        - Desktop — macOS
+        - Desktop — Windows
+        - Desktop — Linux
+        - iOS
+        - Android
+    validations:
+      required: true
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Light or dark?
+      options:
+        - Light
+        - Dark
+        - Both
+    validations:
+      required: true
+  - type: dropdown
+    id: surface
+    attributes:
+      label: Where does it look wrong?
+      options:
+        - Editor (Live Preview / Source)
+        - Reading view
+        - Properties
+        - Bases — table
+        - Bases — kanban / gallery / list
+        - Canvas
+        - Sidebar / tabs
+        - Mobile layout
+        - Somewhere else
+    validations:
+      required: true
+  - type: dropdown
+    id: companion-plugin
+    attributes:
+      label: Is the Lambda23 Notia plugin enabled?
+      description: Theme and plugin are separate; this tells me which side to look at. If yes, please give its version under Additional context.
+      options:
+        - "Yes"
+        - "No"
+        - Not sure
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: What did you open or do, step by step? A minimal note that shows the problem helps a lot.
+      placeholder: |
+        1. Open a note with a table
+        2. Switch to reading view
+        3. ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected appearance
+      description: What did you expect it to look like?
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual appearance
+      description: What does it look like instead?
+    validations:
+      required: true
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshots / screen recording
+      description: Drag images or a short recording here. For a theme, a screenshot is usually the fastest way for me to see it.
+  - type: textarea
+    id: additional-context
+    attributes:
+      label: Additional context
+      description: Anything else — CSS snippets enabled, other plugins, companion plugin version, whether it happens in a fresh vault, etc.
