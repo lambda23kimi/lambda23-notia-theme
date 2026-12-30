@@ -18,7 +18,7 @@
 ## 兩個值得看的外掛功能
 
 主題只能上色，所以這兩個功能在配套外掛
-[Lambda23 Notia](https://github.com/lambda23kimi/lambda23-notia) 裡——
+[Lambda23 Notia](https://community.obsidian.md/plugins/lambda-notia) 裡——
 需要另外安裝，主題單獨用也完全沒問題。把它們放前面，是因為大家最常問的
 就是這兩個。
 
@@ -75,7 +75,7 @@ emoji 集，有分類、搜尋（英文名，常用集還帶中文關鍵字）�
 ## 配套外掛
 
 需要「手」的部分——封面與圖示、屬性語義色、區塊把手、斜線選單、懸浮喚出
-的隱藏欄——在 [Lambda23 Notia](https://github.com/lambda23kimi/lambda23-notia)。
+的隱藏欄——在 [Lambda23 Notia](https://community.obsidian.md/plugins/lambda-notia) ([GitHub](https://github.com/lambda23kimi/lambda23-notia))。
 主題與外掛分別安裝、各自獨立可用，合在一起零第三方依賴。
 
 ## 安裝

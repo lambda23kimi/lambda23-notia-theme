@@ -22,7 +22,7 @@ que uso cada día.
 ## Dos funciones del plugin que vale la pena ver
 
 Un tema solo puede pintar, así que estas dos viven en el plugin
-compañero [Lambda23 Notia](https://github.com/lambda23kimi/lambda23-notia):
+compañero [Lambda23 Notia](https://community.obsidian.md/plugins/lambda-notia):
 se instala aparte y el tema funciona bien sin él. Las pongo delante
 porque es lo que más me preguntan.
 
@@ -102,14 +102,13 @@ se toca en ningún caso.
 
 Portadas e iconos, pastillas semánticas, asas de bloque, menú slash y
 marco que se oculta hasta que lo buscas:
-[Lambda23 Notia](https://github.com/lambda23kimi/lambda23-notia).
+[Lambda23 Notia](https://community.obsidian.md/plugins/lambda-notia) ([GitHub](https://github.com/lambda23kimi/lambda23-notia)).
 Tema y plugin se instalan por separado y funcionan solos; juntos, cero
 dependencias de terceros.
 
 ## Instalación
 
-Ajustes → Apariencia → Temas → Gestionar → busca **Lambda23
-Notia**. Requiere Obsidian 1.9+.
+Ajustes → Apariencia → Temas → Gestionar → busca **Lambda23 Notia**. Requiere Obsidian 1.9+.
 
 Preguntas e ideas en GitHub Discussions. GPL-3.0.
 > La imagen de arriba es una tabla de Bases con Notia: el Bases nativo, con un aspecto que se lee como una página. Las funciones del tema solo están en la lista anterior.

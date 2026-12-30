@@ -20,7 +20,7 @@ Notia は純粋な CSS です。素材もフォントのダウンロードも設
 ## プラグイン側の、見てほしい2つの機能
 
 テーマにできるのは色付けまでなので、この2つはコンパニオンプラグイン
-[Lambda23 Notia](https://github.com/lambda23kimi/lambda23-notia) に
+[Lambda23 Notia](https://community.obsidian.md/plugins/lambda-notia) に
 あります。別途インストールが必要で、テーマ単体でも問題なく使えます。
 よく聞かれるのがこの2つなので、前に置きました。
 
@@ -89,7 +89,7 @@ Base URL（私が `/chat/completions` を付け足します）か、完全な
 ## コンパニオンプラグイン
 
 カバーとアイコン、意味色ピル、ブロックハンドル、スラッシュメニュー、
-ホバーで戻るクロームは [Lambda23 Notia](https://github.com/lambda23kimi/lambda23-notia) で。
+ホバーで戻るクロームは [Lambda23 Notia](https://community.obsidian.md/plugins/lambda-notia) ([GitHub](https://github.com/lambda23kimi/lambda23-notia)) で。
 テーマとプラグインは別々にインストールでき、それぞれ単体でも動きます。
 
 ## インストール

@@ -19,7 +19,7 @@
 ## 两个值得看的插件功能
 
 主题只能上色，所以这两个功能在配套插件
-[Lambda23 Notia](https://github.com/lambda23kimi/lambda23-notia) 里——
+[Lambda23 Notia](https://community.obsidian.md/plugins/lambda-notia) 里——
 需要另外安装，主题单独用也完全没问题。把它们放前面，是因为大家最常问的
 就是这两个。
 
@@ -79,7 +79,7 @@ emoji 集，有分类、搜索（英文名，常用集还带中文关键词）�
 
 主题只能上色。需要「手」的部分——页面封面与图标、属性语义色、块手柄、
 块斜杠菜单（支持中文别名）、悬浮唤出的隐藏栏——我做了
-[Lambda23 Notia](https://github.com/lambda23kimi/lambda23-notia)。
+[Lambda23 Notia](https://community.obsidian.md/plugins/lambda-notia) ([GitHub](https://github.com/lambda23kimi/lambda23-notia))。
 主题与插件分别安装、各自独立可用；合在一起是一个零第三方依赖的体验。
 所有开关都在插件设置里，跟随 App 语言。
 

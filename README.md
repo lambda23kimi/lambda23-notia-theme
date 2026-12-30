@@ -26,7 +26,7 @@ default is already the experience I use every day.
 ## Two plugin features worth seeing
 
 A theme can only paint, so these two live in the companion
-[Lambda23 Notia](https://github.com/lambda23kimi/lambda23-notia) plugin —
+[Lambda23 Notia](https://community.obsidian.md/plugins/lambda-notia) plugin —
 a separate install, and the theme works fine without it. I put them up
 front because they are the part people ask about.
 
@@ -112,7 +112,7 @@ cover simply doesn't render — your note itself is untouched either way.
 A theme can only paint. For the parts that need hands — page covers
 and icons, semantic property colours, block handles, a block slash
 menu, chrome that hides until you reach for it — I
-made [Lambda23 Notia](https://github.com/lambda23kimi/lambda23-notia).
+made [Lambda23 Notia](https://community.obsidian.md/plugins/lambda-notia) ([GitHub](https://github.com/lambda23kimi/lambda23-notia)).
 Theme and plugin are installed separately and each works on its own;
 together they are one experience with zero third-party dependencies.
 All switches live in the plugin's settings, in your app language.
@@ -144,7 +144,6 @@ opening a 4,200-line note took a median 69 ms with theme+plugin vs 49 ms theme-o
 
 ## Install
 
-Settings → Appearance → Themes → Manage → search **Lambda23
-Notia** → Install and use. Obsidian 1.9+ (Bases needs it).
+Settings → Appearance → Themes → Manage → search **Lambda23 Notia** → Install and use. Obsidian 1.9+ (Bases needs it).
 
 Questions or ideas: GitHub Discussions is open on the repo. GPL-3.0.
