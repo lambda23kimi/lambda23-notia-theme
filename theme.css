@@ -63,7 +63,7 @@ body {
   --h6-weight: 600;
   --heading-spacing: 24px;
   --p-spacing: 8px;
-  --list-indent: 22px;
+  --list-indent: 26px;
   --list-spacing: 2px;
   --list-marker-color: var(--text-muted);
   --list-marker-color-collapsed: var(--text-faint);
@@ -248,6 +248,8 @@ body.notion-font-mono { --font-text-theme: var(--notion-font-mono); }
   --notia-pressed: rgba(0, 0, 0, 0.09);
   --notia-border: rgba(0, 0, 0, 0.08);
   --notia-border-strong: #d8d8db;
+  --indentation-guide-color: rgba(0, 0, 0, 0.09);
+  --indentation-guide-color-active: rgba(0, 0, 0, 0.18);
   --notia-shadow-card: 0 1px 2px rgba(15, 15, 15, 0.08), 0 0 0 1px rgba(15, 15, 15, 0.04);
   --notia-shadow-menu: 0 8px 28px rgba(15, 15, 15, 0.14),
     0 0 0 1px rgba(15, 15, 15, 0.05);
@@ -276,8 +278,8 @@ body.notion-font-mono { --font-text-theme: var(--notion-font-mono); }
   --text-on-accent: #ffffff;
   --text-accent: var(--notion-blue);
   --text-accent-hover: var(--notion-blue-hover);
-  --text-error: #eb5757;
-  --text-warning: #d9730d;
+  --text-error: #c0392b;
+  --text-warning: #a85508;
   --text-success: #0f7b6c;
   --text-selection: rgba(35, 131, 226, 0.28);
   --text-highlight-bg: rgba(255, 220, 73, 0.35);
@@ -472,14 +474,14 @@ body.notion-font-mono { --font-text-theme: var(--notion-font-mono); }
   --color-purple-rgb: 144, 101, 176;
   --color-pink-rgb: 193, 76, 138;
   --notion-pill-gray-bg: #f0f0f2; --notion-pill-gray-fg: #5f5f66;
-  --notion-pill-brown-bg: rgba(180, 130, 90, 0.2); --notion-pill-brown-fg: #e0bfa3;
-  --notion-pill-orange-bg: rgba(217, 115, 13, 0.2); --notion-pill-orange-fg: #f0b98a;
-  --notion-pill-yellow-bg: rgba(203, 145, 47, 0.2); --notion-pill-yellow-fg: #e8ce8a;
-  --notion-pill-green-bg: rgba(15, 123, 108, 0.24); --notion-pill-green-fg: #93d3a4;
-  --notion-pill-blue-bg: rgba(35, 131, 226, 0.22); --notion-pill-blue-fg: #8fc1ee;
-  --notion-pill-purple-bg: rgba(144, 101, 176, 0.24); --notion-pill-purple-fg: #bfa9e8;
-  --notion-pill-pink-bg: rgba(193, 76, 138, 0.22); --notion-pill-pink-fg: #e8a9c6;
-  --notion-pill-red-bg: rgba(235, 87, 87, 0.2); --notion-pill-red-fg: #eea9a5;
+  --notion-pill-brown-bg: #efe6de; --notion-pill-brown-fg: #6b4a35;
+  --notion-pill-orange-bg: #fae8d8; --notion-pill-orange-fg: #8a4b16;
+  --notion-pill-yellow-bg: #f7efd2; --notion-pill-yellow-fg: #7a5e14;
+  --notion-pill-green-bg: #e2f0e2; --notion-pill-green-fg: #256b35;
+  --notion-pill-blue-bg: #e1eef9; --notion-pill-blue-fg: #1f5c99;
+  --notion-pill-purple-bg: #ece6f7; --notion-pill-purple-fg: #5b4a8a;
+  --notion-pill-pink-bg: #f9e4ef; --notion-pill-pink-fg: #8a3a5e;
+  --notion-pill-red-bg: #fae3e3; --notion-pill-red-fg: #96322e;
   --canvas-color-1: #eb5757;
   --canvas-color-2: #d9730d;
   --canvas-color-3: #cb912f;
@@ -768,7 +770,20 @@ body { background: var(--background-secondary); }
 .workspace-ribbon {
   background: var(--ribbon-background);
   border-right: 1px solid var(--divider-color);
-  padding: 10px;
+  /* 32px icon column centred in the 46px rail (7 left + 32 + 6 + 1
+     border = 46): the old 10px padding squeezed icons 3px right. */
+  padding: 10px 6px 10px 7px;
+}
+/* App paints the ribbon's top 40px drag strip (:before) with
+   --titlebar-background, which is the tab-bar grey here — it showed as
+   a grey block over the sidebar-grey ribbon in the window's top-left
+   corner. Paint it as the ribbon's own ground instead and continue its
+   right divider, so the docked ribbon and its edge line run flush to
+   the window's top edge (the 40px band above it no longer breaks the
+   line). The plugin hides this strip while the ribbon floats. */
+.workspace-ribbon.mod-primary::before {
+  background-color: var(--ribbon-background);
+  border-right: 1px solid var(--divider-color);
 }
 /* The sidebar toggle is one square icon in the same column as every
    other ribbon action — the app parks it absolutely as a 46x39
@@ -1067,21 +1082,49 @@ body .workspace .mod-root .workspace-tabs .workspace-tab-header-container-inner 
   height: 32px;
   margin: 0;
   padding: 0;
-  /* Clip, never spill: with overflow visible the tab strip's
-     min-content width ran straight over the new-tab + and the
-     tab-list chevron once tabs filled the bar (measured
-     2026-12-29: strip 560px, tabs to 1074px, buttons at 872).
-     overflow-clip-margin keeps the card shadow unshorn. */
+  /* Scroll horizontally when tabs overflow (min-width on each tab
+     keeps the row wider than the strip). The 8px bottom padding is
+     shadow room: with overflow-y hidden the cards' drop shadow would
+     otherwise be cut at the strip edge; the negative margin keeps
+     the header height unchanged. */
   min-width: 0;
-  overflow: clip;
-  overflow-clip-margin: 10px;
+  height: 40px;
+  padding-bottom: 8px;
+  margin-bottom: -8px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+}
+/* A hairline thumb fades in while the strip is hovered — a hint that
+   the row scrolls, and something to grab; hidden otherwise. */
+body .workspace .mod-root .workspace-tabs .workspace-tab-header-container-inner::-webkit-scrollbar {
+  height: 4px;
+}
+body .workspace .mod-root .workspace-tabs .workspace-tab-header-container-inner::-webkit-scrollbar-thumb {
+  background: transparent;
+  border-radius: 2px;
+}
+body .workspace .mod-root .workspace-tabs .workspace-tab-header-container-inner:hover::-webkit-scrollbar-thumb {
+  background: rgba(15, 15, 15, 0.25);
+}
+.theme-dark body .workspace .mod-root .workspace-tabs .workspace-tab-header-container-inner:hover::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.28);
+}
+/* Electron ignores wheel events over a window-drag region; once the
+   strip overflows it must be one (the plugin toggles the class). */
+body .workspace .mod-root .workspace-tabs .workspace-tab-header-container-inner.notia-tab-scroll {
+  -webkit-app-region: no-drag;
 }
 body .workspace .mod-root .workspace-tab-header {
   border-radius: 9px;
   /* The card IS the tab: no inset, the 6px gap separates tabs. */
   padding: 0;
   margin-right: 0;
-  min-width: 64px;
+  /* Wide enough to read a few title characters; beyond that the
+     strip scrolls instead of squeezing every tab to its icon. */
+  min-width: 96px;
   max-width: 184px;
   height: 32px;
   background: transparent;
@@ -1091,31 +1134,24 @@ body .workspace .mod-root .workspace-tab-header {
   border-radius: 8px;
   padding: 0 10px 0 11px;
   height: 32px;
-  gap: 7px;
-  /* Inactive tabs are quiet cards too, not bare text on the bar:
-     a whisper of fill + hairline ring, clearly below the active
-     card's white + lifted shadow. */
-  background: rgba(255, 255, 255, 0.5);
-  box-shadow: inset 0 0 0 1px rgba(15, 15, 15, 0.09),
-    0 1px 2px rgba(15, 15, 15, 0.04);
-  transition: background-color var(--notia-motion-fast) var(--notia-motion-ease), color var(--notia-motion-fast) var(--notia-motion-ease), opacity var(--notia-motion-fast) var(--notia-motion-ease);
+  gap: 4px;
+  /* Inactive tabs are flat on the bar; only the open tab is a raised
+     white card, so the two states read apart at a glance. */
+  background: transparent;
+  box-shadow: none;
+  transition: background-color var(--notia-motion-fast) var(--notia-motion-ease), color var(--notia-motion-fast) var(--notia-motion-ease), box-shadow var(--notia-motion-fast) var(--notia-motion-ease), opacity var(--notia-motion-fast) var(--notia-motion-ease);
 }
 .theme-dark .mod-root .workspace-tab-header-inner {
-  background: rgba(255, 255, 255, 0.065);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.07),
-    0 1px 2px rgba(0, 0, 0, 0.25);
+  background: transparent;
+  box-shadow: none;
 }
 .mod-root .workspace-tab-header:hover .workspace-tab-header-inner {
-  /* Hover lifts toward the active card but never reaches it:
-     0.66 white stays below the active card's solid white. */
-  background: rgba(255, 255, 255, 0.66);
-  box-shadow: inset 0 0 0 1px rgba(15, 15, 15, 0.1),
-    0 1px 3px rgba(15, 15, 15, 0.07);
+  background: rgba(15, 15, 15, 0.05);
+  box-shadow: none;
 }
 .theme-dark .mod-root .workspace-tab-header:hover .workspace-tab-header-inner {
-  background: rgba(255, 255, 255, 0.085);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12),
-    0 1px 3px rgba(0, 0, 0, 0.3);
+  background: rgba(255, 255, 255, 0.07);
+  box-shadow: none;
 }
 .mod-root .workspace-tab-header.is-active {
   box-shadow: none;
@@ -1123,16 +1159,14 @@ body .workspace .mod-root .workspace-tab-header {
 }
 .mod-root .workspace-tab-header.is-active .workspace-tab-header-inner {
   background: var(--tab-background-active);
-  /* One ring + two shadow layers = a card lifted off the bar.
-     (The old stack doubled the ring, which read as a cut edge.) */
-  box-shadow: 0 0 0 1px rgba(15, 15, 15, 0.1),
-    0 1px 2px rgba(15, 15, 15, 0.1),
-    0 6px 16px -6px rgba(15, 15, 15, 0.2);
+  /* Soft lift only — no 1px ring around the card (a ring read as a
+     grey frame hugging the white tab). */
+  box-shadow: 0 1px 2px rgba(15, 15, 15, 0.08),
+    0 4px 12px -4px rgba(15, 15, 15, 0.18);
 }
 .theme-dark .mod-root .workspace-tab-header.is-active .workspace-tab-header-inner {
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.16),
-    0 1px 2px rgba(0, 0, 0, 0.4),
-    0 6px 16px -6px rgba(0, 0, 0, 0.55);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.4),
+    0 4px 12px -4px rgba(0, 0, 0, 0.5);
 }
 .mod-root .workspace-tab-header:active .workspace-tab-header-inner {
   background: var(--notia-pressed);
@@ -1147,12 +1181,12 @@ body .workspace .mod-root .workspace-tab-header {
   color: var(--tab-text-color-active);
 }
 .workspace-tab-header-inner-icon { color: var(--text-faint); }
-.workspace-tab-header-inner-icon .svg-icon { width: 15px; height: 15px; }
-.workspace-tab-header.is-active .workspace-tab-header-inner-icon { color: var(--text-muted); }
+.workspace-tab-header-inner-icon .svg-icon { width: 12px; height: 12px; }
+.workspace-tab-header.is-active .workspace-tab-header-inner-icon { color: var(--text-normal); }
 .workspace-tab-header-inner-close-button {
   color: var(--text-faint);
   border-radius: 4px;
-  padding: 2px;
+  padding: 4px;
   opacity: 0;
   transition: opacity var(--notia-motion-fast) var(--notia-motion-ease), background-color var(--notia-motion-fast) var(--notia-motion-ease);
 }
@@ -1162,6 +1196,19 @@ body .workspace .mod-root .workspace-tab-header {
   color: var(--text-normal);
   background: var(--background-modifier-active-hover);
   opacity: 1;
+}
+/* The app pins the active tab's close button at opacity 1 with a
+   0-5-0 selector; keep the quieter 0.55 (and 1 on hover) intended
+   here, or the × reads as heavy as the title. */
+body .workspace .mod-root .workspace-tab-header.is-active .workspace-tab-header-inner-close-button {
+  opacity: 0.55;
+}
+body .workspace .mod-root .workspace-tab-header.is-active .workspace-tab-header-inner-close-button:hover {
+  opacity: 1;
+}
+/* Inactive tabs lift their title from muted to normal on hover too. */
+body .workspace .mod-root .workspace-tab-header:not(.is-active):hover .workspace-tab-header-inner-title {
+  color: var(--text-normal);
 }
 .workspace-tab-header-inner-close-button .svg-icon { width: 11px; height: 11px; }
 body .workspace .mod-root .workspace-tab-header-new-tab,
@@ -1345,15 +1392,26 @@ body.is-hidden-frameless:not(.is-fullscreen).is-focused
 }
 .cm-s-obsidian .cm-formatting-list { color: var(--text-normal); }
 
-/* Lists */
+/* Lists: one indent step everywhere. Live preview steps by
+   --list-indent; reading view used to stack the app's nested-li
+   margin on top of the ul padding (22+22=44). Cancel the margin
+   and take 2px off the nested padding so the li's own 2px padding
+   brings each level to exactly one --list-indent step. */
 .markdown-rendered ul, .markdown-rendered ol {
   margin-block: 6px;
-  padding-left: 22px;
+  padding-left: var(--list-indent);
 }
 .markdown-rendered li { margin-block: 2px; padding: 3px 2px; }
 .markdown-rendered li > p { margin-block: 0; padding: 0; }
 .markdown-rendered ul ul, .markdown-rendered ol ol,
-.markdown-rendered ul ol, .markdown-rendered ol ul { margin-block: 0; }
+.markdown-rendered ul ol, .markdown-rendered ol ul {
+  margin-block: 0;
+  padding-left: calc(var(--list-indent) - 2px);
+}
+.markdown-rendered ul ul > li, .markdown-rendered ul ol > li,
+.markdown-rendered ol ul > li, .markdown-rendered ol ol > li {
+  margin-inline-start: 0;
+}
 .list-bullet { color: var(--text-muted); }
 .list-bullet::after {
   width: var(--list-bullet-size); height: var(--list-bullet-size);
@@ -1544,6 +1602,14 @@ body.theme-dark, body.is-mobile.theme-dark {
   line-height: 22px;
   transition: background-color var(--notia-motion-fast) var(--notia-motion-ease);
 }
+/* The app's .metadata-property-value[data-property-type="tags"]
+   .multi-select-pill rule (0-3-0) pins line-height:1; in the 24px pill
+   that clipped descenders ("g") on tags. Match it at equal specificity
+   so every multi-select pill keeps the 22px pill line-height. */
+.metadata-property-value .multi-select-pill,
+.metadata-property-value[data-property-type="tags"] .multi-select-pill {
+  line-height: 22px;
+}
 .multi-select-pill:hover { background: var(--pill-background-hover); }
 .multi-select-pill:active { transform: scale(0.97); }
 .multi-select-pill-content {
@@ -1565,13 +1631,13 @@ body.theme-dark, body.is-mobile.theme-dark {
 /* The remove × overlays the pill's right end; it must never
    change the pill's width — expanding padding-right on hover
    shoved every following pill sideways (and re-wrapped the
-   row). The text dissolves under the × instead. The × shows
-   on pill hover/focus and, on mobile/keyboard, whenever the
-   whole properties block is focused — same states, no shift. */
+   row). The text dissolves under the × instead. The × shows on
+   the hovered/focused pill only (mobile: the whole properties
+   block), so mask only those same states — an open multi-select
+   field stays clean. */
 .multi-select-pill:hover .multi-select-pill-content,
 .multi-select-pill:focus-within .multi-select-pill-content,
-.metadata-container:focus-within .multi-select-pill .multi-select-pill-content,
-.bases-view:focus-within .multi-select-pill .multi-select-pill-content {
+body.is-mobile .metadata-container:focus-within .multi-select-pill .multi-select-pill-content {
   -webkit-mask-image: linear-gradient(to right,
     black calc(100% - 20px), transparent calc(100% - 6px));
   mask-image: linear-gradient(to right,
@@ -1687,6 +1753,9 @@ body.theme-dark, body.is-mobile.theme-dark {
 .callout[data-callout="todo"] { --callout-color: var(--color-blue); }
 .callout[data-callout="abstract"], .callout[data-callout="summary"],
 .callout[data-callout="tldr"] { --callout-color: #2e7d6f; }
+.theme-dark .callout[data-callout="abstract"],
+.theme-dark .callout[data-callout="summary"],
+.theme-dark .callout[data-callout="tldr"] { --callout-color: #4dab9a; }
 .callout[data-callout="question"], .callout[data-callout="help"],
 .callout[data-callout="faq"] { --callout-color: var(--color-yellow); }
 .callout[data-callout="example"] { --callout-color: var(--color-purple); }
@@ -1724,7 +1793,9 @@ body.theme-dark, body.is-mobile.theme-dark {
 .callout-icon { color: var(--callout-color); }
 .callout-icon .svg-icon { width: 16px; height: 16px; }
 .callout-content { padding: 0; color: var(--text-normal); }
-.callout-title + .callout-content { margin-top: 4px; }
+/* Body text starts on the title's text line (after the 16px icon +
+   8px gap), not under the icon. */
+.callout-title + .callout-content { margin-top: 4px; padding-inline-start: 24px; }
 .callout-content p { padding: 0; margin-block: 3px; }
 .callout-fold { color: var(--text-faint); }
 
@@ -1788,6 +1859,19 @@ body.theme-dark, body.is-mobile.theme-dark {
   margin: 0;
   font-size: 13.5px;
 }
+/* The app shifts the property block 4px left of the page column so
+   its own negative padding aligns icons; Notia aligns the property
+   icon directly with the page column instead, and keeps the hover
+   wash symmetric (12px each side) around that column. */
+.markdown-source-view .metadata-container,
+.markdown-preview-view .metadata-container { transform: none; }
+.markdown-source-view .metadata-property,
+.markdown-preview-view .metadata-property {
+  margin-inline: -12px;
+  padding-inline: 12px;
+}
+.markdown-source-view .metadata-property-key,
+.markdown-preview-view .metadata-property-key { padding-inline-start: 0; }
 .metadata-content {
   background: transparent;
   border: none;
@@ -1834,7 +1918,7 @@ body .workspace .metadata-property .metadata-property-value {
   border: none;
   min-height: 0;
 }
-.metadata-container .multi-select-container { padding: 2px 0; gap: 5px; }
+.metadata-container .multi-select-container { padding: 0; gap: 5px; }
 .metadata-container .metadata-property-key input { padding: 2px 4px; height: 24px; }
 .metadata-container .metadata-property-value input:not([type="checkbox"]) { height: 24px; }
 /* Checkbox properties are real checkboxes, not flat text fields:
@@ -1866,7 +1950,7 @@ body .workspace .metadata-property .metadata-property-value {
   background-color: var(--checkbox-marker-color);
 }
 .metadata-container .multi-select-container:focus-within {
-  background: var(--background-modifier-hover);
+  background: transparent;
   box-shadow: none;
   border: none;
   outline: none;
@@ -1998,7 +2082,9 @@ body .workspace .metadata-property .metadata-property-value {
 .metadata-link-inner { min-width: 0; }
 .metadata-link-inner.internal-link {
   color: var(--text-normal);
-  font-weight: 500;
+  /* Dates only become a link when the daily note exists; a 500 weight
+     here made some dates bold and others plain. Keep the text weight. */
+  font-weight: inherit;
   text-decoration: underline;
   text-decoration-color: var(--link-decoration-color);
   text-underline-offset: 2px;
@@ -2037,8 +2123,7 @@ body .workspace .metadata-property .metadata-property-value {
 .metadata-property:focus-within .metadata-link-flair { opacity: 1; }
 .multi-select-pill-remove-button { opacity: 0; transition: opacity var(--notia-motion-fast) var(--notia-motion-ease); }
 .multi-select-pill:hover .multi-select-pill-remove-button,
-.multi-select-pill:focus-within .multi-select-pill-remove-button,
-.multi-select-container:focus-within .multi-select-pill-remove-button { opacity: 1; }
+.multi-select-pill:focus-within .multi-select-pill-remove-button { opacity: 1; }
 body.is-mobile .multi-select-pill-remove-button { opacity: 0; }
 body.is-mobile .metadata-container:focus-within .multi-select-pill-remove-button { opacity: 0.7; }
 body.is-mobile .metadata-link-flair { opacity: 0.45; }
@@ -2150,7 +2235,6 @@ input[type="datetime-local"], textarea, select, .dropdown) {
 textarea, select, .dropdown):hover { box-shadow: var(--input-shadow-hover); }
 :where(.workspace, .modal-container) :is(input[type="text"], input[type="search"],
 textarea, select, .dropdown):focus {
-  box-shadow: inset 0 0 0 1px var(--background-modifier-border-focus);
   background-color: var(--background-primary);
   outline: none;
 }
@@ -2219,7 +2303,6 @@ textarea, select, .dropdown):focus {
   width: 16px; height: 16px; display: block;
 }
 .search-input-container input:focus {
-  box-shadow: inset 0 0 0 1px var(--background-modifier-border-focus);
   background: var(--background-primary);
 }
 .search-input-clear-button { color: var(--text-faint); border-radius: 4px; }
@@ -2293,7 +2376,7 @@ textarea, select, .dropdown):focus {
   padding: 1px 5px;
   font-variant-numeric: tabular-nums;
 }
-.suggestion-flair { color: var(--text-faint); }
+.suggestion-flair { color: var(--text-muted); }
 .tooltip {
   background: #232327;
   color: #ffffff;
@@ -2702,6 +2785,13 @@ body.is-mobile .notice-container { bottom: 72px; }
 .tree-item-flair { padding: 0 2px 0 8px; }
 .workspace-leaf-content[data-type="backlink"] .tree-item-self,
 .workspace-leaf-content[data-type="outgoing-link"] .tree-item-self { font-size: 14px; }
+/* Section headings ("Linked mentions" etc.) sit on their own row;
+   the app's 0.58 grey was below AA on the sidebar ground. */
+.backlink-pane > .tree-item-self,
+.outgoing-link-pane > .tree-item-self {
+  color: var(--text-muted);
+  font-weight: 500;
+}
 
 /* Empty state */
 .empty-state-title { font-size: 18px; font-weight: 600; color: var(--text-normal); }
@@ -3043,7 +3133,6 @@ body.styled-scrollbars ::-webkit-scrollbar-corner { background: transparent; }
 }
 .menu.bases-toolbar-menu :is(input[type="text"], select.dropdown):focus {
   background-color: var(--background-primary);
-  box-shadow: inset 0 0 0 1px var(--background-modifier-border-focus);
   outline: none;
 }
 body.is-mobile .menu.bases-toolbar-menu :is(input[type="text"], select.dropdown) {
@@ -3085,21 +3174,36 @@ body.is-mobile .bases-toolbar-menu .filter-row .grip-handle { display: none; }
   border-radius: 0 0 12px 12px;
   /* The view scrolls sideways for wide tables; the card itself
      clips to its radius (an inner scrollbar here read as a
-     stray line under the last row). */
+     stray line under the last row). No card shadow: the header
+     half above carries no shadow, so the ring would double the
+     border on the rows half only and break the single outline. */
   overflow: hidden;
-  box-shadow: var(--notia-shadow-card);
+  box-shadow: none;
+  /* JS sizes the card to the column sum; min-width: 100% lets a
+     narrow table still fill the view like a full database while a
+     wide table keeps its wider inline width and scrolls. */
+  min-width: 100%;
 }
 /* The header is a sibling above the container; dress it as the
-   card's top so header and rows read as one table. */
+   card's top so header and rows read as one table. No top margin:
+   it butts against the toolbar so the card reads as one shape. */
 .bases-thead {
-  margin: 2px 0 0;
+  margin: 0;
+  min-width: 100%;
   border: 1px solid var(--notia-border);
   border-bottom: none;
   border-radius: 12px 12px 0 0;
   background: var(--background-primary);
   box-sizing: border-box;
 }
-.bases-table, .bases-tbody .bases-tr { min-width: 0; }
+/* Table view only: the table card is the rounded rectangle, so the
+   toolbar's full-width bottom hairline ran above its rounded top
+   corners and made them look square. Keep the hairline for the other
+   Bases view types, whose content is not a bordered card. */
+.bases-header:has(~ .bases-view > .bases-thead) {
+  border-bottom: none;
+}
+.bases-table, .bases-tbody .bases-tr { min-width: 100%; }
 .bases-view .bases-td input,
 .bases-view .bases-table-cell input {
   background: transparent;
@@ -3112,9 +3216,12 @@ body.is-mobile .bases-toolbar-menu .filter-row .grip-handle { display: none; }
 .bases-thead .bases-td {
   padding: 0;
   border-right: none;
-  border-bottom: 1px solid var(--divider-color);
+  border-bottom: none;
   background: transparent;
 }
+/* Header underline spans the whole card, including the empty area
+   past the last column when a narrow table fills the view. */
+.bases-thead .bases-tr { border-bottom: 1px solid var(--divider-color); }
 .bases-thead .bases-td:hover { background: var(--table-header-background-hover); }
 .bases-table-header {
   font-size: 12px;
@@ -3146,16 +3253,28 @@ body.is-mobile .bases-toolbar-menu .filter-row .grip-handle { display: none; }
   height: 100%;
   box-sizing: border-box;
 }
+/* Date cells: the hover "open daily note" icon is in flow, and the
+   default date input padding + 22px icon overflow a 120px column —
+   the cell's overflow:hidden sliced the icon in half on hover.
+   Tighten only date cells so the date starts at the cell's 12px
+   content edge and the icon fits inside the cell. */
+.bases-table-cell[data-property-type="date"] { gap: 4px; }
+.bases-table-cell[data-property-type="date"] .date-input { padding: 4px 0; }
+.bases-table-cell[data-property-type="date"] .clickable-icon {
+  padding: 2px;
+  margin-inline-start: -4px;
+  margin-inline-end: 0;
+}
 /* No vertical grid: the app draws column lines as box-shadows. */
 .bases-thead .bases-td, .bases-tbody .bases-td,
-.bases-tbody .bases-tr, .bases-thead { box-shadow: none; }
-/* Cell focus is a neutral inset ring, never the app's blue frame. */
-.bases-view .bases-td:focus-within {
-  box-shadow: inset 0 0 0 1.5px rgba(0, 0, 0, 0.28);
-  outline: none;
-}
+.bases-thead .bases-tr, .bases-tbody .bases-tr,
+.bases-thead { box-shadow: none; }
+/* Cell focus draws no frame: the caret and the field's own
+   dropdown are the state. The inset ring read as a black box. */
+.bases-view .bases-td:focus-within,
 .theme-dark .bases-view .bases-td:focus-within {
-  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.4);
+  box-shadow: none;
+  outline: none;
 }
 .bases-view .metadata-input-longtext:focus,
 .bases-view .metadata-input-longtext:focus-visible {
@@ -3306,8 +3425,7 @@ body.styled-scrollbars .bases-view::-webkit-scrollbar-thumb {
 .bases-table-cell { flex-wrap: nowrap; overflow: hidden; }
 .bases-view .value-list-element { display: inline-flex; flex: 0 0 auto; }
 .bases-td[data-property$=".tags"] .tag::before,
-.bases-td[data-property="file.tags"] .tag::before,
-.bases-list-item .tag::before {
+.bases-td[data-property="file.tags"] .tag::before {
   content: "#";
   font-size: 11px;
   opacity: 0.5;
@@ -3392,8 +3510,24 @@ body.styled-scrollbars .bases-view::-webkit-scrollbar-thumb {
 }
 .bases-table .bases-group-heading .collapse-icon { opacity: 0.45; }
 .bases-table .bases-group-heading:hover .collapse-icon { opacity: 0.85; }
+/* Reading view makes every .collapse-indicator absolute (for heading
+   folds), which drops an embedded Base's group chevron on top of its
+   pill. Keep it in flow so reading view matches live preview. */
+.markdown-preview-view .bases-group-heading .collapse-icon { position: static; }
 body.is-mobile .bases-view:has(.bases-cards-container) .bases-group-heading .collapse-icon {
   height: 28px;
+}
+/* Native Bases list rows: a touch more line height so entries breathe. */
+.bases-list-item { padding-block: 5px; }
+/* Bases puts a literal "-" in .list-bullet while the theme draws the
+   dot in ::after — that doubled as "• -". Blank the glyph, keep the dot. */
+.bases-list-item .list-bullet { color: transparent; }
+/* List-view rows: a smaller, fainter dot than running-text bullets —
+   the 6px muted dot read as a heavy black bead beside 14px rows. */
+.bases-list-item .list-bullet::after {
+  width: 5px;
+  height: 5px;
+  background: var(--text-faint);
 }
 /* The virtualised container takes focus on click; the app's blue
    focus ring around the whole list reads as a selection box. */
@@ -3412,21 +3546,20 @@ body.is-mobile .bases-list-group .bases-group-heading:hover { background: transp
 .bases-cards-group { background: transparent; }
 .bases-cards-item {
   background: var(--background-primary);
-  border: 1px solid var(--divider-color);
+  border: none; /* hairline lives in the box-shadow — a real border eats 1px of content and clips the last row */
   border-radius: 8px;
-  box-shadow: var(--notia-shadow-card);
-  padding: 14px;
+  box-shadow: inset 0 0 0 1px var(--divider-color), var(--notia-shadow-card);
+  padding: 14px 14px 12px; /* 2px slack under the last row */
   overflow: hidden;
   transition: background-color var(--notia-motion-fast) var(--notia-motion-ease), opacity var(--notia-motion-fast) var(--notia-motion-ease);
 }
 .theme-dark .bases-cards-item {
   background: var(--background-elevated);
-  border-color: rgba(255, 255, 255, 0.08);
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08), 0 1px 3px rgba(0, 0, 0, 0.35);
 }
-.bases-cards-item:hover { box-shadow: 0 4px 16px rgba(15, 15, 15, 0.1), 0 0 0 1px rgba(15, 15, 15, 0.04); }
+.bases-cards-item:hover { box-shadow: inset 0 0 0 1px var(--divider-color), 0 4px 16px rgba(15, 15, 15, 0.1), 0 0 0 1px rgba(15, 15, 15, 0.04); }
 .bases-cards-item:active { transform: scale(0.97); }
-.bases-cards-property { font-size: 13px; padding: 2px 0; color: var(--text-muted); }
+.bases-cards-property { font-size: 13px; padding: 0; color: var(--text-muted); }
 .bases-cards-label, .bases-kanban-card-label { display: none; }
 .bases-cards-line { font-size: 13px; }
 .bases-cards-property.mod-title .bases-cards-line {
@@ -3442,79 +3575,29 @@ body.is-mobile .bases-list-group .bases-group-heading:hover { background: transp
   padding-bottom: 1px;
   color: var(--text-normal);
 }
-.bases-cards-cover { border-radius: 8px 8px 0 0; }
-.bases-list-container { padding: 4px 12px 20px; max-width: 1024px; }
-.bases-list-item {
-  border-radius: 8px;
-  /* The app's indentation-guide margin (15.57px) shifts rows right
-     of the group pill and pushes the tags column off the pane edge;
-     list rows are flush with their group heading. */
-  margin-left: 0;
-  padding: 0 12px;
-  font-size: 14px;
-  display: flex;
-  align-items: center;
-  min-height: 40px;
-  width: 100%;
-  box-sizing: border-box;
-  /* Notion list rows are separated by a hairline, not bare air:
-     without it a long list reads as floating sentences and the
-     eye loses the row. Inset shadow follows the hover radius. */
-  box-shadow: inset 0 -1px 0 var(--divider-color);
-  transition: background-color var(--notia-motion-fast) var(--notia-motion-ease);
-}
-.bases-list-item:hover { background: var(--notia-hover); }
-.bases-list-item:active { background: var(--notia-pressed); }
-/* 40px content height is what the virtualiser measures — Notion's
-   list rhythm (24px chip + 8px air each side) instead of the
-   app's 22px sentence lines or the old loose 44px. */
-.bases-list-item-properties {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  min-width: 0;
-  width: 100%;
-  min-height: 40px;
-}
-.bases-list-item .list-bullet,
-.bases-list-item .bases-list-separator { display: none; }
-.bases-list-property {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  flex: 0 0 auto;
-  font-size: 13px;
-  color: var(--text-muted);
-  white-space: nowrap;
-}
-/* Title is the scan target — by plugin class when present, first
-   property as the theme-only fallback. */
-.bases-list-property:first-child,
-.bases-list-property.notia-list-col-title {
-  font-size: 14.5px;
-  font-weight: 500;
-  line-height: 20px;
-  color: var(--text-normal);
-  min-width: 0;
-  flex: 1 1 auto;
-}
-.bases-list-property:first-child .bases-rendered-value,
-.bases-list-property.notia-list-col-title .bases-rendered-value {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.bases-list-property .date-value {
-  color: var(--text-faint);
-  font-size: 13px;
-  font-variant-numeric: tabular-nums;
-}
-/* Row hierarchy: title > status pill > date > quiet tags. */
-.bases-list-item .tag {
+/* Properties sit on one rhythm: every line is 22px tall and every
+   pill in the card is 22px — status used to be 24 while tags were
+   20, so the two rows never lined up. The tag list also loses its
+   list padding so tags start on the same left edge and the last row
+   clears the card's bottom edge. */
+.bases-cards-property .bases-cards-line {
   height: 22px;
-  font-size: 11.5px;
-  opacity: 0.88;
+  line-height: 20px;
+  padding: 0; /* app's rendered-property wrapper pads 4px top/bottom — that clipped the 22px tag pill */
 }
+/* 4px under the last row, so the pill's rounded bottom never meets
+   the card's clip edge (the row height is derived from content). */
+.bases-cards-property:last-child { padding-bottom: 4px; }
+.bases-cards-property[data-property$=".status"] .bases-cards-line,
+.bases-cards-property[data-property$=".priority"] .bases-cards-line {
+  height: 22px;
+  line-height: 20px;
+}
+.bases-cards-line ul, .bases-cards-line ol {
+  padding-inline-start: 0;
+  margin: 0;
+}
+.bases-cards-cover { border-radius: 8px 8px 0 0; }
 /* Same 42px group-row geometry as .bases-list-group headings
    above, whichever class pair the app renders. */
 .bases-list-group-heading {
@@ -3555,7 +3638,7 @@ body.is-mobile .bases-list-group-heading { padding: 7px 8px; }
 .bases-kanban-column-count {
   font-size: 12px;
   font-weight: 500;
-  color: var(--text-faint);
+  color: var(--text-muted);
   font-variant-numeric: tabular-nums;
   align-self: center;
 }
@@ -3598,8 +3681,7 @@ body.is-mobile .bases-list-group-heading { padding: 7px 8px; }
 }
 .bases-kanban-column-footer:hover { background: var(--background-modifier-hover); }
 .bases-kanban-card-property { font-size: 13px; color: var(--text-muted); padding: 1px 0; }
-.bases-kanban-card-line, .bases-cards-line { line-height: 20px; }
-.bases-cards-property { padding: 1px 0; }
+.bases-kanban-card-line { line-height: 20px; }
 .bases-kanban-card-property.mod-title .bases-kanban-card-line {
   font-weight: 600;
   font-size: 14px;
@@ -3609,13 +3691,24 @@ body.is-mobile .bases-list-group-heading { padding: 7px 8px; }
   padding-bottom: 2px;
   color: var(--text-normal);
 }
-.bases-cards-item, .bases-kanban-card {
+.bases-kanban-card {
   box-shadow: 0 0 0 1px rgba(15, 15, 15, 0.04),
     0 1px 2px rgba(15, 15, 15, 0.06),
     0 4px 12px -6px rgba(15, 15, 15, 0.12);
 }
-.theme-dark .bases-cards-item, .theme-dark .bases-kanban-card {
+.bases-cards-item {
+  box-shadow: inset 0 0 0 1px var(--divider-color),
+    0 0 0 1px rgba(15, 15, 15, 0.04),
+    0 1px 2px rgba(15, 15, 15, 0.06),
+    0 4px 12px -6px rgba(15, 15, 15, 0.12);
+}
+.theme-dark .bases-kanban-card {
   box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.05),
+    0 1px 3px rgba(0, 0, 0, 0.4),
+    0 6px 16px -8px rgba(0, 0, 0, 0.6);
+}
+.theme-dark .bases-cards-item {
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08),
     0 1px 3px rgba(0, 0, 0, 0.4),
     0 6px 16px -8px rgba(0, 0, 0, 0.6);
 }
@@ -3878,11 +3971,6 @@ body.is-mobile .markdown-rendered td { min-width: 76px; }
 /* Bases table columns start narrower so more of the table is on
    screen before the sideways scroll. */
 body.is-mobile { --bases-table-column-min-width: 96; }
-body.is-mobile .bases-list-container { padding: 4px 8px 16px; max-width: none; }
-body.is-mobile .bases-list-item { padding: 0 8px; min-height: 48px; }
-body.is-mobile .bases-list-item-properties { gap: 10px; min-height: 48px; }
-body.is-mobile .bases-list-property:first-child,
-body.is-mobile .bases-list-property.notia-list-col-title { font-size: 15px; }
 body.is-mobile .bases-toolbar { padding: 6px 12px; }
 /* Mobile table is a full-bleed sheet: the card frame's right
    border/radius sat off-screen mid-scroll and read as a broken
@@ -3900,11 +3988,6 @@ body.is-mobile .bases-thead {
   border-right: none;
   border-radius: 0;
 }
-body.is-phone .bases-list-item .notia-list-col-tags { display: none; }
-/* Phone tracks shrink so the title keeps half the width; the old
-   104 + 84px tracks truncated titles to a few characters. */
-body.is-phone .bases-list-item .notia-list-col-status { flex-basis: 92px; }
-body.is-phone .bases-list-item .notia-list-col-date { flex-basis: 76px; }
 body.is-mobile .canvas-control-item { padding: 8px; }
 body.is-mobile .status-bar { display: none; }
 /* Reading view keeps the same 20px page margin as the editor;
@@ -3975,6 +4058,16 @@ body.is-mobile .empty-state-action {
   outline: 2px solid var(--background-modifier-border-focus);
   outline-offset: 1px;
 }
+/* Text-editing surfaces never draw a focus frame: the caret and
+   the field's own wash are the state. Text inputs always match
+   :focus-visible (even on mouse click), so the neutral ring above
+   put a black box on every focused field. The ring stays only on
+   controls you tab to (buttons, tree rows, tabs). */
+input:focus-visible, textarea:focus-visible, select:focus-visible,
+[contenteditable="true"]:focus-visible,
+.multi-select-input:focus, .multi-select-input:focus-visible {
+  outline: none;
+}
 .view-header-title:focus, .view-header-title:focus-visible,
 .inline-title:focus, .inline-title:focus-visible {
   outline: none;
@@ -4002,7 +4095,7 @@ body.is-mobile .bases-toolbar-menu .filter-rhs-container .metadata-input { font-
 }
 
 /* Bullet: pure dot, no dash (2026-12-29) */
-.markdown-source-view.mod-cm6 .list-bullet::after,
+.markdown-source-view.mod-cm6 .cm-formatting-list .list-bullet::after,
 .markdown-rendered li > .list-bullet::after {
   content: "" !important;
   display: block;
@@ -4065,47 +4158,6 @@ body.is-mobile .bases-toolbar-menu .filter-rhs-container .metadata-input { font-
   border-radius: 4px;
 }
 
-/* Mobile Bases list: a simple list, not card rows (2026-12-29).
-   The app dresses phone list items as cards (fill, border,
-   radius, shadow, gaps); strip all of it — flush rows on the
-   page surface, one hairline between rows, nothing else. */
-body.is-mobile .bases-list-container {
-  /* Full-bleed hairlines, content inset on the row itself: the
-     virtualised item is as wide as the container border box, so
-     container side padding would push the date column off-edge. */
-  padding: 4px 0 20px;
-  background: transparent;
-}
-body.is-mobile .bases-list-group {
-  background: transparent;
-  border: none;
-  border-radius: 0;
-  box-shadow: none;
-  margin: 0;
-  padding: 0;
-}
-body.is-mobile .bases-list-item {
-  background: transparent;
-  border: none;
-  border-bottom: 1px solid var(--divider-color);
-  border-radius: 0;
-  box-shadow: none;
-  margin: 0;
-  padding: 0 18px;
-  min-height: 52px;
-}
-body.is-mobile .bases-list-item:last-child { border-bottom: none; }
-body.is-mobile .bases-list-item:hover { background: transparent; }
-body.is-mobile .bases-list-item:active { background: var(--notia-pressed); }
-body.is-mobile .bases-list-item-properties { min-height: 52px; }
-body.is-mobile .bases-list-group .bases-group-heading,
-body.is-mobile .bases-list-group-heading {
-  padding: 14px 18px 6px;
-  background: transparent;
-  border: none;
-  box-shadow: none;
-}
-
 /* ---------- Motion system (one curve, three durations) ----------
    Variables are defined with the tokens above and shared with
    the plugin; reduced motion zeroes them here, in one place. */
@@ -4146,42 +4198,59 @@ button:active:not(:disabled), .clickable-icon:active {
     opacity var(--notia-motion-fast) var(--notia-motion-ease);
 }
 
-/* ---------- Breadcrumbs page views: part of the page, not a box on it ----------
-   Breadcrumbs ships opaque --background-primary cells with hard borders;
-   over a cover tint (or plain white) they read as a foreign widget.
-   Notia treatment: frosted translucent surfaces that let the tint show
-   through, hairline borders, ghost controls that firm up on hover/focus,
-   and trail links that behave like Notion breadcrumb text. */
+/* ---------- Breadcrumbs page views: compact soft tiles ----------
+   Breadcrumbs ships wide hard-bordered bars that read as a foreign
+   table on the page. Notia turns each piece into a small rounded
+   tile: content-hugging, translucent white over the cover tint,
+   hairline card shadow, quiet caption type. Controls stay ghost
+   chips; no full-width empty boxes. */
 .BC-page-views {
-  --bc-frost: color-mix(in srgb, var(--background-primary) 26%, transparent);
-  --bc-frost-strong: color-mix(in srgb, var(--background-primary) 55%, transparent);
+  --bc-tile: color-mix(in srgb, var(--background-primary) 58%, transparent);
+  --bc-tile-hover: color-mix(in srgb, var(--background-primary) 82%, transparent);
+  --input-height: 28px; /* match the trail/prev-next tiles */
   font-size: var(--font-ui-small);
 }
-/* 12px field captions sit on the frost, where --text-faint falls below
-   WCAG AA (measured 3.23:1 light / 4.24:1 dark). One step firmer keeps
-   them quiet captions while clearing 4.5:1 in both modes. */
+/* 12px captions drop below AA on the page ground at --text-faint;
+   one step firmer keeps them quiet while clearing 4.5:1 in both modes. */
 .theme-light .BC-page-views { --bc-caption: rgba(var(--notion-text), 0.68); }
 .theme-dark .BC-page-views { --bc-caption: rgba(255, 255, 255, 0.55); }
-/* Controls row (view/sort selects, merge button, depth stepper):
-   quiet ghost chips, fully present on hover or keyboard focus. */
+
+/* Controls row: view/sort as soft chips, merge + depth stepper as
+   borderless ghosts. The word and its chevron are the affordance. */
 .markdown-source-view .BC-page-views select.dropdown,
-.markdown-preview-view .BC-page-views select.dropdown,
-.markdown-source-view .BC-page-views button,
-.markdown-preview-view .BC-page-views button {
-  background-color: var(--bc-frost) !important; /* app.css pins button bg with !important */
-  box-shadow: inset 0 0 0 1px var(--notia-border);
-  border-radius: var(--radius-s);
+.markdown-preview-view .BC-page-views select.dropdown {
+  background-color: var(--background-modifier-form-field) !important;
+  box-shadow: none !important; /* app.css pins the chip shadow */
+  border-radius: 6px;
   color: var(--text-muted);
   font-size: var(--font-ui-small);
+  height: var(--input-height);
+  min-height: var(--input-height);
+  padding-block: 2px;
   transition: background-color var(--notia-motion-fast) var(--notia-motion-ease),
-    color var(--notia-motion-fast) var(--notia-motion-ease),
-    box-shadow var(--notia-motion-fast) var(--notia-motion-ease);
+    color var(--notia-motion-fast) var(--notia-motion-ease);
 }
 .markdown-source-view .BC-page-views select.dropdown:hover,
-.markdown-preview-view .BC-page-views select.dropdown:hover,
+.markdown-preview-view .BC-page-views select.dropdown:hover {
+  background-color: var(--background-modifier-form-field-hover) !important;
+  color: var(--text-normal);
+}
+.markdown-source-view .BC-page-views button,
+.markdown-preview-view .BC-page-views button {
+  background-color: transparent !important;
+  box-shadow: none !important;
+  border-radius: 6px;
+  height: var(--input-height) !important; /* plugin button reset pins these */
+  min-height: var(--input-height) !important;
+  width: var(--input-height);
+  padding: 0 !important;
+  color: var(--text-muted);
+  transition: background-color var(--notia-motion-fast) var(--notia-motion-ease),
+    color var(--notia-motion-fast) var(--notia-motion-ease);
+}
 .markdown-source-view .BC-page-views button:hover,
 .markdown-preview-view .BC-page-views button:hover {
-  background-color: var(--bc-frost-strong) !important;
+  background-color: var(--background-modifier-hover) !important;
   color: var(--text-normal);
 }
 .BC-page-views select.dropdown:focus-visible,
@@ -4195,26 +4264,52 @@ button:active:not(:disabled), .clickable-icon:active {
   font-size: var(--font-ui-smaller);
   font-variant-numeric: tabular-nums;
 }
-/* Trail (Self > parent > …): one frosted strip, no cell walls.
-   Items read as breadcrumb text separated by hairlines. */
+
+/* Trail (Self > parent > …): one pill-sized rounded tile that hugs
+   the path — not a bar stretched across the column. */
 .markdown-source-view .BC-page-views .BC-trail-view,
 .markdown-preview-view .BC-page-views .BC-trail-view {
-  background-color: var(--bc-frost) !important; /* Breadcrumbs scoped style */
-  border: 1px solid var(--notia-border);
-  border-radius: var(--radius-m);
-  overflow: hidden;
+  display: inline-flex !important;
+  flex-direction: column !important; /* one path per line (multi-up notes) */
+  align-items: flex-start;
+  align-self: flex-start;
+  position: relative;
+  width: fit-content;
+  max-width: 100%;
+  gap: 2px;
+  padding: 3px 30px 3px 10px !important; /* room for the caret button */
+  background-color: var(--bc-tile) !important; /* Breadcrumbs scoped style */
+  border: none;
+  border-radius: 8px;
+  box-shadow: var(--notia-shadow-card);
+  overflow: visible;
+}
+.BC-page-views .BC-trail-view-path {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
 }
 .markdown-source-view .BC-page-views .BC-trail-view-item,
 .markdown-preview-view .BC-page-views .BC-trail-view-item {
   border: none;
+  display: inline-flex;
+  align-items: center;
 }
-.BC-page-views .BC-trail-view-item + .BC-trail-view-item {
-  border-inline-start: 1px solid var(--notia-border);
+.BC-page-views .BC-trail-view-item + .BC-trail-view-item { border-inline-start: none; }
+.BC-page-views .BC-trail-view-item-separator {
+  color: var(--text-faint);
+  font-size: 12px;
+  margin: 0 2px;
 }
 .BC-page-views .BC-trail-view .internal-link {
   color: var(--text-muted);
   text-decoration: none;
   font-size: var(--font-ui-small);
+  font-weight: 500;
+  white-space: nowrap;
+  justify-content: flex-start;
+  padding: 1px 4px;
+  border-radius: 4px;
   transition: background-color var(--notia-motion-fast) var(--notia-motion-ease),
     color var(--notia-motion-fast) var(--notia-motion-ease);
 }
@@ -4222,20 +4317,40 @@ button:active:not(:disabled), .clickable-icon:active {
   background-color: var(--notia-hover);
   color: var(--text-normal);
 }
-/* Prev/next row: same frosted strip; field label is a quiet caption,
-   the note name carries the weight. */
+
+/* Prev/next: two small tiles side by side, each hugging its text.
+   Field captions are quiet; the note name carries the weight. */
+.BC-page-views .BC-prev-next-view {
+  width: fit-content;
+  max-width: 100%;
+  align-self: flex-start;
+}
 .BC-page-views .BC-prev-next-daily {
-  background-color: var(--bc-frost);
-  border: 1px solid var(--notia-border);
-  border-radius: var(--radius-m);
-  overflow: hidden;
+  gap: 6px;
+  background-color: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  border-radius: 0;
+  overflow: visible;
 }
 .BC-page-views .BC-prev-next-view .bc\:flex.bc\:w-full {
-  background-color: transparent;
-  border-radius: 0;
+  width: auto !important;
+  flex: 0 1 auto;
+  background-color: var(--bc-tile) !important;
+  border-radius: 8px !important; /* plugin sets corner radii inline */
+  box-shadow: var(--notia-shadow-card) !important;
 }
 .BC-page-views .BC-prev-next-view .bc\:flex.bc\:w-full + .bc\:flex.bc\:w-full {
-  border-inline-start: 1px solid var(--notia-border);
+  border-inline-start: none;
+}
+/* A missing prev/next is a zero-width placeholder div; the tile
+   ring/shadow painted on it collapsed into a stray 1px vertical line. */
+.BC-page-views .BC-prev-next-view .bc\:flex.bc\:w-full:empty { display: none; }
+.BC-page-views .BC-next-prev-item {
+  align-items: center;
+  justify-content: flex-start !important;
+  gap: 8px !important;
+  padding: 3px 10px !important;
 }
 .BC-page-views .BC-field {
   color: var(--bc-caption);
@@ -4247,19 +4362,23 @@ button:active:not(:disabled), .clickable-icon:active {
   color: var(--text-normal);
   text-decoration: none;
   font-size: var(--font-ui-small);
-  border-radius: var(--radius-s);
+  font-weight: 500;
+  white-space: nowrap;
+  border-radius: 4px;
   transition: background-color var(--notia-motion-fast) var(--notia-motion-ease),
     color var(--notia-motion-fast) var(--notia-motion-ease);
 }
 .BC-page-views .BC-prev-next-view .internal-link:hover {
   background-color: var(--notia-hover);
 }
-/* Matrix/tree views share the same surfaces when enabled. */
+
+/* Matrix/tree views share the same tile treatment when enabled. */
 .BC-page-views .BC-matrix-view,
 .BC-page-views .BC-tree-view {
-  background-color: var(--bc-frost);
-  border: 1px solid var(--notia-border);
-  border-radius: var(--radius-m);
+  background-color: var(--bc-tile);
+  border: none;
+  border-radius: 8px;
+  box-shadow: var(--notia-shadow-card);
 }
 .BC-page-views .BC-matrix-view .internal-link,
 .BC-page-views .BC-tree-view .internal-link {
@@ -4269,6 +4388,37 @@ button:active:not(:disabled), .clickable-icon:active {
 .BC-page-views .BC-matrix-view .internal-link:hover,
 .BC-page-views .BC-tree-view .internal-link:hover {
   color: var(--text-normal);
+}
+
+/* Controls row is folded away (it is rarely used). The caret sits in
+   the trail tile itself, at its right end — it belongs to the breadcrumb,
+   not a lone button floating at the page corner. Click opens the row in
+   place, click outside or Esc folds it back. */
+.BC-page-views:not(.notia-bc-open) .notia-bc-controls { display: none; }
+.BC-page-views .BC-trail-view .notia-bc-tools-toggle {
+  position: absolute;
+  top: 50%;
+  right: 3px;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px !important;
+  height: 22px !important;
+  min-height: 22px !important;
+  padding: 0 !important;
+  border-radius: 5px;
+  color: var(--text-faint);
+  background-color: transparent !important;
+  box-shadow: none !important;
+}
+.BC-page-views .BC-trail-view .notia-bc-tools-toggle:hover,
+.BC-page-views.notia-bc-open .BC-trail-view .notia-bc-tools-toggle {
+  color: var(--text-normal);
+}
+.BC-page-views .notia-bc-tools-toggle .svg-icon {
+  width: 14px;
+  height: 14px;
 }
 /* Mobile: keep touch targets at the 44px floor. */
 body.is-mobile .BC-page-views select.dropdown,
@@ -4287,9 +4437,4 @@ body.is-mobile .BC-page-views .BC-next-prev-item {
 }
 .BC-page-views .bc\:justify-between > .bc\:flex.bc\:items-center {
   margin-inline-start: auto;
-}
-/* Trail reads left-to-right like a path, not centred cells. */
-.BC-page-views .BC-trail-view .internal-link {
-  justify-content: flex-start;
-  padding-inline: var(--size-4-3);
 }
