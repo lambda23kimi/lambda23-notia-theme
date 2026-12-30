@@ -2,9 +2,11 @@
 
 *Notia，讀作 NOH-tee-a，取希臘語 nótia「南風」之意：溫暖在場，卻從不擋路。致敬 Notion 的視覺語言，與 Notion Labs, Inc. 無隸屬關係。*
 
-[English](README.md) · [简体中文](README.zh.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · [Español](README.es.md)
+[English](README.md) · [简体中文](README.zh.md) · **繁體中文** · [日本語](README.ja.md) · [Español](README.es.md)
 
 ![Notia：Bases 表格被重塑成資料庫頁面，status、priority 與標籤都是彩色 pill](screenshots/main.png)
+
+> 上圖是 Notia 下的 Bases 表格檢視——原生 Bases 換上新裝，讀起來像一頁資料庫。主題單獨的功能見下文列表。
 
 我想讓自己的庫像一頁紙，而不是駕駛艙。Notia 就是我為此做的主題：
 乾淨的中性灰側欄與白卡標籤頁、置中的 708px 欄寬、安靜的懸停態，資料庫表格和看板讀起來像頁面。
@@ -69,13 +71,6 @@ emoji 裡給出一個排好序的短名單。點一個、按套用，就完了�
 的隱藏欄這些主題做不到的，在配套外掛 [Lambda23 Notia](https://community.obsidian.md/plugins/lambda-notia) ([GitHub](https://github.com/lambda23kimi/lambda23-notia))。
 主題與外掛分別安裝、各自獨立可用，合在一起零第三方依賴。
 
-## 安裝
-
-設定 → 外觀 → 主題 → 管理 → 搜尋 **Lambda23 Notia**。需要 Obsidian 1.9+。
-
-問題與想法歡迎到 GitHub Discussions。GPL-3.0。
-> 上圖是 Notia 下的 Bases 表格檢視——原生 Bases 換上新裝，讀起來像一頁資料庫。主題單獨的功能見上文列表。
-
 ```yaml
 ---
 cover: gradient-dawn
@@ -86,3 +81,9 @@ priority: High
 ```
 
 漸層 token（`gradient-dawn` 等）只是 frontmatter 純文字，解除安裝無害。效能（5002 篇庫、交替順序兩輪中位）：主題+外掛開啟 4200 行長文 69ms、僅主題 49ms、預設 64ms；打字與捲動無可測差異。
+
+## 安裝
+
+設定 → 外觀 → 主題 → 管理 → 搜尋 **Lambda23 Notia**。需要 Obsidian 1.9+。
+
+問題與想法歡迎到 GitHub Discussions。GPL-3.0。

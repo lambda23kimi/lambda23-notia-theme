@@ -2,9 +2,11 @@
 
 *Notia，读作 NOH-tee-a，取希腊语 nótia「南风」之意：温暖在场，却从不挡路。致敬 Notion 的视觉语言，与 Notion Labs, Inc. 无隶属关系。*
 
-[English](README.md) · [简体中文](README.zh.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · [Español](README.es.md)
+[English](README.md) · **简体中文** · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · [Español](README.es.md)
 
 ![Notia：Bases 表格被重塑成数据库页面，status、priority 与标签都是彩色 pill](screenshots/main.png)
+
+> 上图是 Notia 下的 Bases 表格视图——原生 Bases 换上新装，读起来像一页数据库。主题单独的功能见下文列表。
 
 我想让自己的库像一页纸，而不是驾驶舱。Notia 就是我为此做的主题：
 干净的中性灰侧栏与白卡标签页、居中的 708px 栏宽、安静的悬停态，数据库表格和看板读起来像页面，
@@ -74,14 +76,6 @@ emoji 里给出一个排好序的短名单。点一个、按应用，就完了�
 主题与插件分别安装、各自独立可用；合在一起是一个零第三方依赖的体验。
 所有开关都在插件设置里，跟随 App 语言。
 
-## 安装
-
-设置 → 外观 → 主题 → 管理 → 搜索 **Lambda23 Notia** → 安装并使用。
-需要 Obsidian 1.9+（Bases 需要）。
-
-问题与想法欢迎到 GitHub Discussions。GPL-3.0。
-> 上图是 Notia 下的 Bases 表格视图——原生 Bases 换上新装，读起来像一页数据库。主题单独的功能见上文列表。
-
 ```yaml
 ---
 cover: gradient-dawn
@@ -92,3 +86,10 @@ priority: High
 ```
 
 渐变 token（`gradient-dawn` 等）只是 frontmatter 纯文本，卸载无害。性能（5002 篇库、交替顺序两轮中位）：主题+插件打开 4200 行长文 69ms、仅主题 49ms、默认 64ms；打字与滚动无可测差异。
+
+## 安装
+
+设置 → 外观 → 主题 → 管理 → 搜索 **Lambda23 Notia** → 安装并使用。
+需要 Obsidian 1.9+（Bases 需要）。
+
+问题与想法欢迎到 GitHub Discussions。GPL-3.0。

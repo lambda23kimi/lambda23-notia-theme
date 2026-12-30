@@ -2,9 +2,11 @@
 
 *Notia, pronunciado NOH-tee-a, del griego nótia, el cálido viento del sur: presente, pero nunca en tu camino. Un homenaje al lenguaje visual de Notion; sin afiliación con Notion Labs, Inc.*
 
-[English](README.md) · [简体中文](README.zh.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · [Español](README.es.md)
+[English](README.md) · [简体中文](README.zh.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · **Español**
 
 ![Notia: una tabla de Bases que se lee como una página de base de datos, con pastillas de status, priority y etiquetas](screenshots/main.png)
+
+> La imagen de arriba es una tabla de Bases con Notia: el Bases nativo, con un aspecto que se lee como una página. Las funciones del tema solo están en la lista siguiente.
 
 Quería que mi almacén se sintiera como una página, no como una cabina.
 Notia es el tema que construí para eso: barra lateral gris neutra,
@@ -88,13 +90,6 @@ marco que se oculta hasta que lo buscas:
 Tema y plugin se instalan por separado y funcionan solos; juntos, cero
 dependencias de terceros.
 
-## Instalación
-
-Ajustes → Apariencia → Temas → Gestionar → busca **Lambda23 Notia**. Requiere Obsidian 1.9+.
-
-Preguntas e ideas en GitHub Discussions. GPL-3.0.
-> La imagen de arriba es una tabla de Bases con Notia: el Bases nativo, con un aspecto que se lee como una página. Las funciones del tema solo están en la lista anterior.
-
 ```yaml
 ---
 cover: gradient-dawn
@@ -105,3 +100,9 @@ priority: High
 ```
 
 Los tokens de degradado (`gradient-dawn`, etc.) son texto plano en el frontmatter; desinstalar no deja daño. Rendimiento (5.002 notas, mediana de dos rondas con orden alterno): tema+plugin abre un documento de 4.200 líneas en 69 ms, solo tema 49 ms, predeterminado 64 ms; escribir y desplazar sin diferencia medible.
+
+## Instalación
+
+Ajustes → Apariencia → Temas → Gestionar → busca **Lambda23 Notia**. Requiere Obsidian 1.9+.
+
+Preguntas e ideas en GitHub Discussions. GPL-3.0.

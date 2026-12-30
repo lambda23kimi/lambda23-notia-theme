@@ -2,9 +2,11 @@
 
 *Notia（ノーティア、NOH-tee-a）。ギリシャ語 nótia「南風」に由来します。温かくそこにありながら、決して邪魔をしません。Notion の視覚言語へのオマージュです。Notion Labs, Inc. とは無関係です。*
 
-[English](README.md) · [简体中文](README.zh.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · [Español](README.es.md)
+[English](README.md) · [简体中文](README.zh.md) · [繁體中文](README.zh-TW.md) · **日本語** · [Español](README.es.md)
 
 ![Notia：データベースページのように読める Bases テーブル。status、priority、タグはカラーピル](screenshots/main.png)
+
+> 上の画像は Notia での Bases テーブル表示です——ネイティブ Bases を、ページのように読める見た目に整えたものです。テーマ単体の機能は下記リストです。
 
 保管庫をコックピットではなく、一枚のページのように感じたくて作ったテーマです。
 ニュートラルグレーのサイドバー、中央の 708px カラム、静かなホバー、ページのように
@@ -77,13 +79,6 @@ Notia は純粋な CSS です。素材もフォントのダウンロードも設
 ホバーで戻るクロームは [Lambda23 Notia](https://community.obsidian.md/plugins/lambda-notia) ([GitHub](https://github.com/lambda23kimi/lambda23-notia)) で。
 テーマとプラグインは別々にインストールでき、それぞれ単体でも動きます。
 
-## インストール
-
-設定 → 外観 → テーマ → 管理 → **Lambda23 Notia** を検索。Obsidian 1.9+ が必要です。
-
-質問やアイデアは GitHub Discussions へ。GPL-3.0。
-> 上の画像は Notia での Bases テーブル表示です——ネイティブ Bases を、ページのように読める見た目に整えたものです。テーマ単体の機能は上記リストです。
-
 ```yaml
 ---
 cover: gradient-dawn
@@ -94,3 +89,9 @@ priority: High
 ```
 
 グラデーショントークン（`gradient-dawn` など）は frontmatter のプレーンテキストで、アンインストールしても無害です。性能（5,002 ノート、順序を交互にした2ラウンド中央値）：テーマ+プラグインで4,200行文書を開くのに69ms、テーマのみ49ms、デフォルト64ms。入力とスクロールに測定可能な差はありません。
+
+## インストール
+
+設定 → 外観 → テーマ → 管理 → **Lambda23 Notia** を検索。Obsidian 1.9+ が必要です。
+
+質問やアイデアは GitHub Discussions へ。GPL-3.0。
