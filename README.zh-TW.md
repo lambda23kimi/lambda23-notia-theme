@@ -1,6 +1,6 @@
 # Lambda23 Notia
 
-*Notia，讀作 NOH-tee-a，取希臘語 nótia「南風」之意：溫暖在場，卻從不擋路。受 Notion 啟發，與 Notion Labs, Inc. 無隸屬關係。*
+*Notia，讀作 NOH-tee-a，取希臘語 nótia「南風」之意：溫暖在場，卻從不擋路。致敬 Notion 的視覺語言，與 Notion Labs, Inc. 無隸屬關係。*
 
 [English](README.md) · [简体中文](README.zh.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · [Español](README.es.md)
 
@@ -8,7 +8,7 @@
 
 我想讓自己的庫像一頁紙，而不是駕駛艙。Notia 就是我為此做的主題：
 乾淨的中性灰側欄與白卡標籤頁、置中的 708px 欄寬、安靜的懸停態，資料庫表格和看板讀起來像頁面。
-它受 Notion 視覺語言啟發，與 Notion Labs, Inc. 無關聯。
+它致敬 Notion 的視覺語言，與 Notion Labs, Inc. 無關聯。
 
 我的原則：盡可能原生、優雅、基本無感，絕不擋路。Notia 是純 CSS，
 沒有素材、不用下載字體、不依賴設定外掛。裝上就是零配置的預設體驗。
@@ -31,22 +31,14 @@
 emoji 裡給出一個排好序的短名單。點一個、按套用，就完了。如果回傳的候選
 更多，「換一批」可以翻頁看，不用再發一次請求。
 
-這個功能預設關閉，而且接口自備：你填自己的服務位址（System One，或任何
-OpenAI 相容的聊天接口，本機模型服務也行）、模型名和 API Key。Obsidian
-1.11.4 以上，Key 存在 Obsidian 鑰匙圈裡；更舊的版本沒有鑰匙圈，Key
-會存在外掛的資料檔裡，設定頁會明確提醒你。遠端接口必須用 https，
-http 只允許連本機服務（localhost / 127.0.0.1）。OpenAI 相容接口的位址
-請填以 `/v1` 結尾的 Base URL（我會拼上 `/chat/completions`），或直接填
-完整的 `…/chat/completions` 位址；只填網域的話我會拼
-`/v1/chat/completions`，所以路徑不符合這兩種形狀的服務商用不了。不點
-按鈕什麼都不會傳；第一次點會先顯示將要傳送的範圍和目標位址，確認了才
-傳，改了傳送範圍或位址會重新問。範圍三檔：標題和屬性；再
-加上大綱和正文前 800 字（預設）；或正文最多 8000 字。看起來敏感的屬性
-（金鑰、token、密碼之類）永遠不傳。接口怎麼收費是你和服務商之間的事——
-外掛不加帳號、不做中間商。就算你永遠不開它，選擇器本身也是完整的系統
-emoji 集，有分類、搜尋（英文名，常用集還帶中文關鍵字）和隨機按鈕。
+- **預設關閉，接口自備**：填自己的服務位址（System One，或任何 OpenAI 相容的聊天接口，本機模型服務也行）、模型名和 API Key。接口怎麼收費是你和服務商之間的事，外掛不加帳號、不做中間商。
+- **Key 存哪裡**：Obsidian 1.11.4 以上存在鑰匙圈裡；更舊的版本沒有鑰匙圈，Key 會存在外掛的資料檔裡，設定頁會明確提醒你。
+- **位址格式**：遠端接口必須用 https，http 只允許連本機服務（localhost / 127.0.0.1）。OpenAI 相容接口請填以 `/v1` 結尾的 Base URL（我會拼上 `/chat/completions`），或直接填完整的 `…/chat/completions` 位址；只填網域的話我會拼 `/v1/chat/completions`，路徑不符合這兩種形狀的服務商用不了。
+- **傳送前先確認**：不點按鈕什麼都不會傳；第一次點會先顯示將要傳送的範圍和目標位址，確認了才傳，改了傳送範圍或位址會重新問。
+- **範圍三檔**：標題和屬性；再加上大綱和正文前 800 字（預設）；或正文最多 8000 字。看起來敏感的屬性（金鑰、token、密碼之類）永遠不傳。
+- **不開也能用**：就算你永遠不開它，選擇器本身也是完整的系統 emoji 集，有分類、搜尋（英文名，常用集還帶中文關鍵字）和隨機按鈕。
 
-### 🎨 自訂封面——生成，不下載
+### 🎨 生成你想要的封面
 
 ![自訂封面生成器：即時預覽、風格與配色](screenshots/listing/listing-custom-cover.png)
 
@@ -74,8 +66,8 @@ emoji 集，有分類、搜尋（英文名，常用集還帶中文關鍵字）�
 
 ## 配套外掛
 
-需要「手」的部分——封面與圖示、屬性語義色、區塊把手、斜線選單、懸浮喚出
-的隱藏欄——在 [Lambda23 Notia](https://community.obsidian.md/plugins/lambda-notia) ([GitHub](https://github.com/lambda23kimi/lambda23-notia))。
+封面與圖示、屬性語義色、區塊把手、斜線選單、懸浮喚出
+的隱藏欄這些主題做不到的，在配套外掛 [Lambda23 Notia](https://community.obsidian.md/plugins/lambda-notia) ([GitHub](https://github.com/lambda23kimi/lambda23-notia))。
 主題與外掛分別安裝、各自獨立可用，合在一起零第三方依賴。
 
 ## 安裝
