@@ -23,25 +23,26 @@ default is already the experience I use every day.
 
 ![Demo](screenshots/demo.gif)
 
-## Two plugin features worth seeing
+## Plugin highlights
 
 A theme can only paint, so these two live in the companion
 [Lambda23 Notia](https://community.obsidian.md/plugins/lambda-notia) plugin —
 a separate install, and the theme works fine without it. I put them up
 front because they are the part people ask about.
 
-### ✨ Pick for me — let a model choose the page emoji
+### ✨ Let Jev pick your emoji
 
 ![Pick for me suggesting emoji candidates in the icon picker](screenshots/listing/listing-auto-emoji.png)
 
-Choosing an icon is the kind of small decision I kept putting off, so I
-taught the picker to ask a model. Open a page's icon, tap **✨ Pick for
+Choosing an icon is the kind of small decision I kept putting off, so Jev
+picks instead. Jev is System One's fast decision model, and the plugin is
+tuned for it by default. Open a page's icon, tap **✨ Pick for
 me**, and it reads the note — how much is up to you — and offers a short
 ranked list from a curated set of about 250 emoji. Tap one, hit Apply,
 done. If more candidates came back, **Other options** pages through them
 without a second request.
 
-- **Off by default, bring your own endpoint**: you supply the address (System One, or any OpenAI-compatible chat endpoint — a local model server works too), the model name and your API key. Whatever your provider charges per call is between you and them; the plugin adds no account and no middleman.
+- **Off by default, bring your own endpoint**: you supply the address (System One, or any OpenAI-compatible chat endpoint — a local model server works too), the model name and your API key. Whatever your provider charges per call is between you and them.
 - **Where the key lives**: on Obsidian 1.11.4 or newer, in Obsidian's Keychain; on older versions, in the plugin's data file instead, and the settings page tells you so.
 - **Address format**: a remote endpoint has to be https — plain http only works for a local server (localhost / 127.0.0.1). For an OpenAI-compatible endpoint, give me a base URL ending in `/v1` (I append `/chat/completions`) or the full `…/chat/completions` address; a bare host gets `/v1/chat/completions` appended, so a provider whose path follows neither shape won't work.
 - **Confirmed before anything is sent**: nothing goes out until you tap the button, and the first tap shows the scope and the destination address before anything leaves; change the scope or the URL and it asks again.
@@ -54,7 +55,7 @@ without a second request.
 
 I didn't want a folder of cover images to sync and go stale, so covers
 can be generated instead. In the cover picker's **Custom** tab you get a
-live preview and real controls: 12 styles (hills, waves, contour, arch,
+live preview and a full set of controls: 12 styles (hills, waves, contour, arch,
 night sky, dots, ridge, blobs, gradient, grid, bauhaus, flow), 12
 palettes or your own three colours, a seed with a shuffle button,
 density / undulation / scale / shift sliders, ratio and corner radius,
@@ -66,10 +67,9 @@ What gets saved is one line of frontmatter —
 `cover: "notia-cover:style=hills;palette=warm;seed=…"` — and the plugin
 re-renders it locally as SVG every time the page opens. No image file,
 no network, works offline; the same seed always makes the same cover,
-and it syncs like any other line of text. The honest boundary: only
+and it syncs like any other line of text. One thing to know: only
 this plugin knows how to draw that line, so without the plugin the
 cover simply doesn't render — your note itself is untouched either way.
-
 
 ## What the theme alone does
 

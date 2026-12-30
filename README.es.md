@@ -19,25 +19,25 @@ que uso cada día.
 
 ![Demo](screenshots/demo.gif)
 
-## Dos funciones del plugin que vale la pena ver
+## Destacados del plugin
 
 Un tema solo puede pintar, así que estas dos viven en el plugin
 compañero [Lambda23 Notia](https://community.obsidian.md/plugins/lambda-notia):
 se instala aparte y el tema funciona bien sin él. Las pongo delante
 porque es lo que más me preguntan.
 
-### ✨ Elige por mí — que un modelo elija el emoji de la página
+### ✨ Que Jev elija tu emoji
 
 ![Elige por mí sugiriendo candidatos de emoji en el selector de iconos](screenshots/listing/listing-auto-emoji.png)
 
 Elegir un icono es de esas pequeñas decisiones que siempre dejaba para
-después, así que enseñé al selector a preguntarle a un modelo. Abre el
+después, así que ahora elige Jev. Jev es el modelo de decisión rápida de System One, y el plugin viene ajustado para él por defecto. Abre el
 icono de una página, toca **✨ Elige por mí** y lee la nota — cuánto,
 lo decides tú — para ofrecerte una lista corta y ordenada de un conjunto
 curado de unos 250 emojis. Tocas uno, pulsas Aplicar y listo. Si vuelven
 más candidatos, **Otras opciones** los pagina sin una segunda petición.
 
-- **Desactivada por defecto, con tu propio endpoint**: tú pones la dirección (System One, o cualquier endpoint de chat compatible con OpenAI; un servidor de modelo local también sirve), el nombre del modelo y tu clave API. Lo que cobre tu proveedor por llamada es cosa entre tú y él; el plugin no añade cuenta ni intermediario.
+- **Desactivada por defecto, con tu propio endpoint**: tú pones la dirección (System One, o cualquier endpoint de chat compatible con OpenAI; un servidor de modelo local también sirve), el nombre del modelo y tu clave API. Lo que cobre tu proveedor por llamada es cosa entre tú y él.
 - **Dónde vive la clave**: en Obsidian 1.11.4 o posterior, en el llavero de Obsidian; en versiones anteriores, en el archivo de datos del plugin, y la página de ajustes te lo dice.
 - **Formato de la dirección**: un endpoint remoto tiene que ser https; http solo funciona con un servidor local (localhost / 127.0.0.1). Para un endpoint compatible con OpenAI, dame una URL base que termine en `/v1` (yo añado `/chat/completions`) o la dirección completa `…/chat/completions`; si solo pones el host, añado `/v1/chat/completions`, así que un proveedor cuya ruta no siga ninguna de estas dos formas no funcionará.
 - **Confirmación antes de enviar**: no se envía nada hasta que tocas el botón, y el primer toque muestra el alcance y la dirección de destino antes de que salga nada; si cambias el alcance o la URL, vuelve a preguntar.
@@ -51,7 +51,7 @@ más candidatos, **Otras opciones** los pagina sin una segunda petición.
 No quería una carpeta de imágenes de portada que sincronizar y que se
 quedara vieja, así que las portadas se pueden generar. En la pestaña
 **Personalizar** del selector de portada tienes vista previa en vivo y
-controles de verdad: 12 estilos (colinas, olas, contorno, arco, cielo
+controles completos: 12 estilos (colinas, olas, contorno, arco, cielo
 nocturno, puntos, cresta, manchas, degradado, rejilla, bauhaus, flujo),
 12 paletas o tus tres colores, una semilla con botón de aleatorio,
 deslizadores de densidad / ondulación / escala / desplazamiento, ratio y
@@ -64,10 +64,9 @@ Lo que se guarda es una sola línea de frontmatter —
 vuelve a renderizar en local como SVG cada vez que se abre la página.
 Sin archivo de imagen, sin red, funciona sin conexión; la misma semilla
 hace siempre la misma portada y se sincroniza como cualquier línea de
-texto. El límite, dicho claro: solo este plugin sabe dibujar esa línea,
+texto. Una cosa antes: solo este plugin sabe dibujar esa línea,
 así que sin el plugin la portada simplemente no se muestra; tu nota no
 se toca en ningún caso.
-
 
 ## Qué incluye
 
