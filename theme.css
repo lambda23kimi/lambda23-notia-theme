@@ -93,6 +93,7 @@ body {
   --tag-radius: 6px;
   --callout-radius: 8px;
   --code-radius: 8px;
+  --image-radius: 8px;
   --code-inline-radius: 4px;
   --metadata-property-radius: 6px;
   --nav-item-radius: 6px;
@@ -264,7 +265,7 @@ body.notion-font-mono { --font-text-theme: var(--notion-font-mono); }
   --background-modifier-active-hover: rgba(0, 0, 0, 0.065);
   --background-modifier-border: rgba(0, 0, 0, 0.08);
   --background-modifier-border-hover: rgba(0, 0, 0, 0.14);
-  --background-modifier-border-focus: rgba(0, 0, 0, 0.24);
+  --background-modifier-border-focus: rgba(0, 0, 0, 0.42);
   --background-modifier-form-field: rgba(0, 0, 0, 0.04);
   --background-modifier-form-field-hover: rgba(0, 0, 0, 0.06);
   --background-modifier-message: #232327;
@@ -519,7 +520,7 @@ body.notion-font-mono { --font-text-theme: var(--notion-font-mono); }
   --background-modifier-active-hover: rgba(255, 255, 255, 0.12);
   --background-modifier-border: rgba(255, 255, 255, 0.08);
   --background-modifier-border-hover: rgba(255, 255, 255, 0.16);
-  --background-modifier-border-focus: rgba(255, 255, 255, 0.24);
+  --background-modifier-border-focus: rgba(255, 255, 255, 0.4);
   --background-modifier-form-field: rgba(255, 255, 255, 0.055);
   --background-modifier-form-field-hover: rgba(255, 255, 255, 0.09);
   --background-modifier-message: #2a2a2a;
@@ -659,6 +660,7 @@ body.notion-font-mono { --font-text-theme: var(--notion-font-mono); }
   --code-string: #4dab9a;
   --code-tag: #ff7369;
   --code-value: #ffdc49;
+  --image-radius: 8px;
   --code-inline-color: #ff9d94;
   --code-inline-background: rgba(255, 255, 255, 0.08);
   --code-inline-border-color: transparent;
@@ -730,15 +732,15 @@ body.notion-font-mono { --font-text-theme: var(--notion-font-mono); }
   --color-blue-rgb: 82, 156, 202;
   --color-purple-rgb: 154, 109, 215;
   --color-pink-rgb: 226, 85, 161;
-  --notion-pill-gray-bg: rgba(255, 255, 255, 0.09); --notion-pill-gray-fg: #d4d4d4;
-  --notion-pill-brown-bg: #3a2f28; --notion-pill-brown-fg: #d3b49c;
-  --notion-pill-orange-bg: #3d2c1e; --notion-pill-orange-fg: #f0b98a;
-  --notion-pill-yellow-bg: #3a341e; --notion-pill-yellow-fg: #e8ce8a;
-  --notion-pill-green-bg: #22392a; --notion-pill-green-fg: #93d3a4;
-  --notion-pill-blue-bg: #243a4a; --notion-pill-blue-fg: #8fc1ee;
-  --notion-pill-purple-bg: #332a45; --notion-pill-purple-fg: #bfa9e8;
-  --notion-pill-pink-bg: #3d2633; --notion-pill-pink-fg: #e8a9c6;
-  --notion-pill-red-bg: #3d2626; --notion-pill-red-fg: #eea9a5;
+  --notion-pill-gray-bg: rgba(255, 255, 255, 0.07); --notion-pill-gray-fg: #d6d6d6;
+  --notion-pill-brown-bg: rgba(205, 176, 158, 0.14); --notion-pill-brown-fg: #e2c7b3;
+  --notion-pill-orange-bg: rgba(245, 161, 103, 0.16); --notion-pill-orange-fg: #f5b78c;
+  --notion-pill-yellow-bg: rgba(228, 203, 94, 0.15); --notion-pill-yellow-fg: #eed586;
+  --notion-pill-green-bg: rgba(147, 211, 164, 0.13); --notion-pill-green-fg: #9ed9af;
+  --notion-pill-blue-bg: rgba(143, 193, 238, 0.14); --notion-pill-blue-fg: #9bc9f2;
+  --notion-pill-purple-bg: rgba(191, 169, 232, 0.14); --notion-pill-purple-fg: #c7b4ee;
+  --notion-pill-pink-bg: rgba(232, 169, 198, 0.13); --notion-pill-pink-fg: #eeaecf;
+  --notion-pill-red-bg: rgba(238, 169, 165, 0.14); --notion-pill-red-fg: #f2afab;
   --canvas-color-1: #ff7369;
   --canvas-color-2: #ffa344;
   --canvas-color-3: #ffdc49;
@@ -839,6 +841,20 @@ body { background: var(--background-secondary); }
   color: var(--icon-color-hover);
 }
 .sidebar-toggle-button:active { background: var(--notia-pressed); }
+/* Frameless macOS pins the right toggle over the window's top-right
+   corner with the app painting the tab-bar grey; when the right
+   sidebar is open that grey sits as a stray square on the sidebar-
+   grey header. Let the surface underneath show through; hover and
+   press still lift the button like the left toggle. */
+body.mod-macos.is-hidden-frameless .workspace .mod-sidedock .sidebar-toggle-button.mod-secondary {
+  background-color: transparent;
+}
+body.mod-macos.is-hidden-frameless .workspace .mod-sidedock .sidebar-toggle-button.mod-secondary:hover {
+  background-color: var(--background-modifier-hover);
+}
+body.mod-macos.is-hidden-frameless .workspace .mod-sidedock .sidebar-toggle-button.mod-secondary:active {
+  background-color: var(--notia-pressed);
+}
 
 /* Sidebar header: vault name like a Notion workspace switcher */
 .workspace-sidedock-vault-profile {
@@ -1109,7 +1125,7 @@ body .workspace .mod-root .workspace-tabs .workspace-tab-header-container-inner:
 body .workspace .mod-root .workspace-tabs .workspace-tab-header-container-inner:hover::-webkit-scrollbar-thumb {
   background: rgba(15, 15, 15, 0.25);
 }
-.theme-dark body .workspace .mod-root .workspace-tabs .workspace-tab-header-container-inner:hover::-webkit-scrollbar-thumb {
+body.theme-dark .workspace .mod-root .workspace-tabs .workspace-tab-header-container-inner:hover::-webkit-scrollbar-thumb {
   background: rgba(255, 255, 255, 0.28);
 }
 /* Electron ignores wheel events over a window-drag region; once the
@@ -1619,6 +1635,11 @@ body.theme-dark, body.is-mobile.theme-dark {
   margin: 0;
 }
 .multi-select-pill { position: relative; }
+/* Dark standalone pills get the same faint hairline as the plugin's
+   .notia-pill so low-alpha fills keep a crisp edge. */
+.theme-dark .multi-select-pill {
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 16%, transparent);
+}
 .multi-select-pill-remove-button {
   position: absolute;
   right: 4px;
@@ -1662,7 +1683,7 @@ body.is-mobile .metadata-container:focus-within .multi-select-pill .multi-select
 ::selection { background: var(--text-selection); }
 
 /* Inline code: deep red on neutral grey */
-.markdown-rendered code, .cm-inline-code {
+.markdown-rendered code, .cm-s-obsidian span.cm-inline-code {
   color: var(--code-inline-color);
   background: var(--code-inline-background);
   border-radius: 4px;
@@ -2014,8 +2035,8 @@ body .workspace .metadata-property .metadata-property-value {
   outline: none;
 }
 /* Select-like properties are pills in the editor too, not plain text */
-.metadata-property:where([data-property-key="status"]) .metadata-input-longtext,
-.metadata-property:where([data-property-key="priority"]) .metadata-input-longtext {
+.metadata-properties .metadata-property:where([data-property-key="status"]) .metadata-input-longtext,
+.metadata-properties .metadata-property:where([data-property-key="priority"]) .metadata-input-longtext {
   display: inline-flex;
   align-items: center;
   flex: 0 0 auto;
@@ -2145,7 +2166,7 @@ body.is-mobile .metadata-link-flair { opacity: 0.45; }
   box-shadow: none;
   background: transparent;
   gap: 6px;
-  opacity: 0.8;
+  opacity: 1;
   transition: background-color var(--notia-motion-fast) var(--notia-motion-ease), opacity var(--notia-motion-fast) var(--notia-motion-ease), color var(--notia-motion-fast) var(--notia-motion-ease);
 }
 .metadata-add-button:hover {
@@ -2176,9 +2197,17 @@ body.is-mobile .metadata-add-button { min-height: 40px; height: 40px; }
 .cm-searchMatch-selected { background: var(--text-highlight-bg-active); }
 
 /* ---------- Buttons, inputs, toggles, sliders ---------- */
+/* Generic native button look. Every exclusion after :where() must
+   stay zero-specificity: chaining 26 :not(.notia-*) selectors directly
+   accumulates (0,26,1) and overrides plugin buttons (e.g. gogoga
+   Mind Map's .gg-mm-root button.mm-tool / .mm-swatch). Wrapping the
+   exclusion list in :where() keeps this rule at (0,0,1): native
+   Obsidian buttons still pick it up (the theme loads after app.css
+   and mirrors its colour/shadow tokens), while any plugin rule
+   carrying a class wins. */
 :where(.workspace, .modal-container, .menu, .suggestion-container, .popover) button,
 .clickable-icon { border-radius: 6px; }
-:where(.workspace, .modal-container, .menu, .suggestion-container, .popover) button:not(.clickable-icon):not(.notia-new-page-btn):not(.notia-block-btn):not(.notia-add-btn):not(.notia-emoji-btn):not(.notia-gradient-btn):not(.notia-vault-image-btn):not(.notia-emoji-chip):not(.notia-emoji-shuffle):not(.notia-emoji-more):not(.notia-auto-emoji-btn):not(.notia-auto-emoji-again):not(.notia-auto-emoji-settings):not(.notia-apply-btn):not(.notia-remove-btn):not(.notia-cancel-btn):not(.notia-picker-tab):not(.notia-gen-shuffle):not(.notia-gen-dice):not(.notia-gen-style-btn):not(.notia-gen-palette-btn):not(.notia-gen-chip):not(.notia-gen-more):not(.notia-gen-expand):not(.notia-auto-emoji-cand):not(.notia-page-icon):not(.notia-vault-more):not(.notia-undo-btn) {
+:where(.workspace, .modal-container, .menu, .suggestion-container, .popover) button:where(:not(.clickable-icon):not(.notia-new-page-btn):not(.notia-block-btn):not(.notia-add-btn):not(.notia-emoji-btn):not(.notia-gradient-btn):not(.notia-vault-image-btn):not(.notia-emoji-chip):not(.notia-emoji-shuffle):not(.notia-emoji-more):not(.notia-auto-emoji-btn):not(.notia-auto-emoji-again):not(.notia-auto-emoji-settings):not(.notia-apply-btn):not(.notia-remove-btn):not(.notia-cancel-btn):not(.notia-picker-tab):not(.notia-gen-shuffle):not(.notia-gen-style-btn):not(.notia-gen-palette-btn):not(.notia-gen-tune-btn):not(.notia-gen-type-btn):not(.notia-gen-color-btn):not(.notia-gen-count-btn):not(.notia-auto-emoji-cand):not(.notia-page-icon):not(.notia-vault-more):not(.notia-undo-btn):not(.notia-bc-tools-toggle)) {
   font-size: 14px;
   font-weight: 500;
   padding: 4px 12px;
@@ -2189,8 +2218,15 @@ body.is-mobile .metadata-add-button { min-height: 40px; height: 40px; }
   border: none;
   cursor: pointer;
 }
-:where(.workspace, .modal-container) button:not(.clickable-icon):not(.notia-new-page-btn):not(.notia-block-btn):not(.notia-add-btn):not(.notia-page-icon):hover { background: var(--background-modifier-hover); }
-:where(.workspace, .modal-container) button:not(.clickable-icon):active {
+/* Keep the theme's single quiet focus outline: app.css adds a 3px
+   box-shadow ring on button:focus-visible, which this rule replaces
+   with the normal button ring (same selector specificity, later). */
+:where(.workspace, .modal-container, .menu, .suggestion-container, .popover) button:where(:not(.clickable-icon):not(.notia-new-page-btn):not(.notia-block-btn):not(.notia-add-btn):not(.notia-emoji-btn):not(.notia-gradient-btn):not(.notia-vault-image-btn):not(.notia-emoji-chip):not(.notia-emoji-shuffle):not(.notia-emoji-more):not(.notia-auto-emoji-btn):not(.notia-auto-emoji-again):not(.notia-auto-emoji-settings):not(.notia-apply-btn):not(.notia-remove-btn):not(.notia-cancel-btn):not(.notia-picker-tab):not(.notia-gen-shuffle):not(.notia-gen-style-btn):not(.notia-gen-palette-btn):not(.notia-gen-tune-btn):not(.notia-gen-type-btn):not(.notia-gen-color-btn):not(.notia-gen-count-btn):not(.notia-auto-emoji-cand):not(.notia-page-icon):not(.notia-vault-more):not(.notia-undo-btn):not(.notia-bc-tools-toggle)):focus-visible {
+  box-shadow: var(--button-shadow);
+}
+
+:where(.workspace, .modal-container) button:where(:not(.clickable-icon):not(.notia-new-page-btn):not(.notia-block-btn):not(.notia-add-btn):not(.notia-emoji-btn):not(.notia-gradient-btn):not(.notia-vault-image-btn):not(.notia-emoji-chip):not(.notia-emoji-shuffle):not(.notia-emoji-more):not(.notia-auto-emoji-btn):not(.notia-auto-emoji-again):not(.notia-auto-emoji-settings):not(.notia-apply-btn):not(.notia-remove-btn):not(.notia-cancel-btn):not(.notia-picker-tab):not(.notia-gen-shuffle):not(.notia-gen-style-btn):not(.notia-gen-palette-btn):not(.notia-gen-tune-btn):not(.notia-gen-type-btn):not(.notia-gen-color-btn):not(.notia-gen-count-btn):not(.notia-auto-emoji-cand):not(.notia-page-icon):not(.notia-vault-more):not(.notia-undo-btn):not(.notia-bc-tools-toggle)):hover { background: var(--background-modifier-hover); }
+:where(.workspace, .modal-container) button:where(:not(.clickable-icon)):active {
   background: var(--notia-pressed);
 }
 :where(.workspace, .modal-container) button.mod-cta {
@@ -3265,6 +3301,13 @@ body.is-mobile .bases-toolbar-menu .filter-row .grip-handle { display: none; }
   margin-inline-start: -4px;
   margin-inline-end: 0;
 }
+/* Bases property cells reuse .metadata-property-value, whose app/theme
+   hover wash belongs to the note properties editor. In database views
+   the row already highlights on hover, so keep the cell itself quiet
+   (focus/editing still gets its active wash). */
+.bases-view .metadata-property-value:hover:not(:focus-within) {
+  background: transparent;
+}
 /* No vertical grid: the app draws column lines as box-shadows. */
 .bases-thead .bases-td, .bases-tbody .bases-td,
 .bases-thead .bases-tr, .bases-tbody .bases-tr,
@@ -3542,7 +3585,11 @@ body.is-mobile .bases-list-group .bases-group-heading:hover { background: transp
 }
 /* Cards = gallery. Labels hide, values only (Notion gallery);
    card geometry is JS-fixed, so cards keep their height. */
-.bases-cards-container { padding: 16px; gap: 16px; background: var(--background-primary); }
+.bases-cards-container { padding: 12px 16px 16px; gap: 16px; background: var(--background-primary); }
+/* Tighter vertical rhythm inside cards (4px between title and each
+   property row) keeps two full rows plus their bottom hairline inside
+   a standard note pane instead of slicing the bottom row's border. */
+.bases-cards-container .bases-cards-item { gap: 4px; }
 .bases-cards-group { background: transparent; }
 .bases-cards-item {
   background: var(--background-primary);
@@ -3711,6 +3758,14 @@ body.is-mobile .bases-list-group-heading { padding: 7px 8px; }
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08),
     0 1px 3px rgba(0, 0, 0, 0.4),
     0 6px 16px -8px rgba(0, 0, 0, 0.6);
+}
+.theme-dark .bases-cards-item:hover {
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1),
+    0 4px 16px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+.theme-dark .bases-kanban-card:hover,
+.theme-dark .bases-kanban-column-content .bases-cards-item:hover {
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.1);
 }
 
 /* ---------- Graph ---------- */
@@ -3895,6 +3950,8 @@ body.is-mobile .modal::before {
   border-radius: 999px;
   background: var(--background-modifier-border-hover);
 }
+/* Picker modal draws its own handle inside its bottom sheet. */
+body.is-mobile .modal.notia-picker-modal::before { display: none; }
 body.is-mobile .prompt { border-radius: 12px; }
 body.is-mobile .metadata-property {
   /* Was baseline: the app's 36px icon box centred its glyph 6px
@@ -4042,8 +4099,10 @@ body.is-mobile .empty-state-action {
 /* CJK headings: no negative tracking (it crowds hanzi) */
 :lang(zh) .inline-title, :lang(zh) .markdown-rendered h1,
 :lang(zh) .markdown-rendered h2, :lang(zh) .markdown-rendered h3,
+:lang(zh) .cm-header-1, :lang(zh) .cm-header-2, :lang(zh) .cm-header-3,
 :lang(ja) .inline-title, :lang(ja) .markdown-rendered h1,
-:lang(ja) .markdown-rendered h2, :lang(ja) .markdown-rendered h3 {
+:lang(ja) .markdown-rendered h2, :lang(ja) .markdown-rendered h3,
+:lang(ja) .cm-header-1, :lang(ja) .cm-header-2, :lang(ja) .cm-header-3 {
   letter-spacing: 0;
 }
 /* quote/cite callouts stay on the quiet grey ground */
@@ -4152,6 +4211,15 @@ body.is-mobile .bases-toolbar-menu .filter-rhs-container .metadata-input { font-
   background: var(--background-primary);
   border-radius: 4px;
   transform: translateX(-3px);
+}
+/* List lines: the indicator's hit box carries extra right padding
+   (--list-bullet-end-padding) that reaches over the bullet / ordered
+   number. Keep the box transparent there so the opaque patch cannot
+   cover markers; only the chevron glyph shows. */
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-list-line
+  .cm-fold-indicator .collapse-indicator {
+  background: transparent;
+  border-radius: 0;
 }
 .markdown-rendered .list-collapse-indicator {
   background: var(--background-primary);

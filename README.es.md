@@ -32,11 +32,11 @@ porque es lo que más me preguntan.
 
 ### ✨ Que Jev elija tu emoji
 
-![Elige por mí sugiriendo candidatos de emoji en el selector de iconos](screenshots/listing/listing-auto-emoji.png)
+![Sugerencia inteligente sugiriendo candidatos de emoji en el selector de iconos](screenshots/listing/listing-auto-emoji.png)
 
 Elegir un icono es de esas pequeñas decisiones que siempre dejaba para
 después, así que ahora elige Jev. Jev es el modelo de decisión rápida de System One, y el plugin viene ajustado para él por defecto. Abre el
-icono de una página, toca **✨ Elige por mí** y lee la nota — cuánto,
+icono de una página, toca **Sugerencia inteligente** y lee la nota — cuánto,
 lo decides tú — para ofrecerte una lista corta y ordenada de un conjunto
 curado de unos 250 emojis. Tocas uno, pulsas Aplicar y listo. Si vuelven
 más candidatos, **Otras opciones** los pagina sin una segunda petición.
@@ -50,23 +50,22 @@ más candidatos, **Otras opciones** los pagina sin una segunda petición.
 
 ### 🎨 Genera la portada que quieras
 
-![El generador de portadas personalizadas con vista previa, estilos y paletas](screenshots/listing/listing-custom-cover.png)
+![El selector de portada: imágenes de tu bóveda y portadas auto-generadas](screenshots/listing/listing-custom-cover.png)
 
 No quería una carpeta de imágenes de portada que sincronizar y que se
-quedara vieja, así que las portadas se pueden generar. En la pestaña
-**Personalizar** del selector de portada tienes vista previa en vivo y
-controles completos: 12 estilos (colinas, olas, contorno, arco, cielo
-nocturno, puntos, cresta, manchas, degradado, rejilla, bauhaus, flujo),
-12 paletas o tus tres colores, una semilla con botón de aleatorio,
-deslizadores de densidad / ondulación / escala / desplazamiento, ratio y
-radio de esquinas, grano, viñeta y sol-o-luna, y un título y subtítulo
-opcionales con su fuente, posición, color, tamaño, espaciado, placa de
-fondo y sombra.
+quedara vieja, así que las portadas se pueden generar. El selector tiene
+dos lados: **Imágenes de tu bóveda** explora y busca las imágenes que ya
+tienes, y **Auto-generar** crea una al momento: sólido, degradado,
+mezclas de 2–3 colores y motivos generados, 35 estilos y 12 paletas.
+La vista previa es el banner 5:1 tal como quedará en la página, y
+puedes arrastrar dentro para mover el dibujo. Dos aleatorios: **Todo
+aleatorio** sortea entre todos los tipos y **Mismo tipo** se queda en el
+que estás mirando.
 
 Lo que se guarda es una sola línea de frontmatter —
-`cover: "notia-cover:style=hills;palette=warm;seed=…"` — y el plugin la
+`cover: "notia-cover:style=hills;palette=warm"` — y el plugin la
 vuelve a renderizar en local como SVG cada vez que se abre la página.
-Sin archivo de imagen, sin red, funciona sin conexión; la misma semilla
+Sin archivo de imagen, sin red, funciona sin conexión; la misma línea
 hace siempre la misma portada y se sincroniza como cualquier línea de
 texto. Una cosa antes: solo este plugin sabe dibujar esa línea,
 así que sin el plugin la portada simplemente no se muestra; tu nota no
@@ -82,11 +81,13 @@ se toca en ningún caso.
   galería — sobre el Bases nativo.
 - Claro y oscuro con la misma estructura; escritorio y móvil con el
   mismo cuidado.
+- La barra lateral y la cinta flotantes quedan como una tarjeta
+  tranquila pegada al borde de la ventana.
 - Tu Markdown sigue siendo Markdown plano. Sin encierro.
 
 ## Plugin compañero
 
-Portadas e iconos, pastillas semánticas, asas de bloque, menú slash y
+Portadas e iconos, pastillas semánticas, asas de bloque que se arrastran (en escritorio mueven el bloque entero; en móvil, desde el menú), menú slash y
 marco que se oculta hasta que lo buscas:
 [Lambda23 Notia](https://community.obsidian.md/plugins/lambda-notia) ([GitHub](https://github.com/lambda23kimi/lambda23-notia)).
 Tema y plugin se instalan por separado y funcionan solos; juntos, cero
@@ -94,14 +95,14 @@ dependencias de terceros.
 
 ```yaml
 ---
-cover: gradient-dawn
+cover: "notia-cover:style=hills;palette=warm"
 icon: 🚀
 status: In progress
 priority: High
 ---
 ```
 
-Los tokens de degradado (`gradient-dawn`, etc.) son texto plano en el frontmatter; desinstalar no deja daño. Rendimiento (5.002 notas, mediana de dos rondas con orden alterno): tema+plugin abre un documento de 4.200 líneas en 69 ms, solo tema 49 ms, predeterminado 64 ms; escribir y desplazar sin diferencia medible.
+La portada es una sola línea de frontmatter; desinstalar no deja daño. Rendimiento (5.002 notas, mediana de dos rondas con orden alterno): tema+plugin abre un documento de 4.200 líneas en 69 ms, solo tema 49 ms, predeterminado 64 ms; escribir y desplazar sin diferencia medible.
 
 ## Instalación
 
