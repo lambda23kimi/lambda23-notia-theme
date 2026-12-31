@@ -2,7 +2,7 @@
 
 *Notia（ノーティア、NOH-tee-a）。ギリシャ語 nótia「南風」に由来します。温かくそこにありながら、決して邪魔をしません。Notion の視覚言語へのオマージュです。Notion Labs, Inc. とは無関係です。*
 
-[English](README.md) · [简体中文](README.zh.md) · [繁體中文](README.zh-TW.md) · **日本語** · [Español](README.es.md)
+[简体中文](README.md) · [English](README.en.md) · [繁體中文](README.zh-TW.md) · **日本語** · [Español](README.es.md)
 
 > **ペアの片方です。** これは Lambda23 Notia のテーマで、[相方のプラグイン](https://community.obsidian.md/plugins/lambda-notia)がカバー、ページアイコン、プロパティピル、自動で隠れるバーを加えます。片方だけでも使えますが、そろって完全な Notia になります。
 

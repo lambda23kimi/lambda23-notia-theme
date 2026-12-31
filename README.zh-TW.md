@@ -2,7 +2,7 @@
 
 *Notia，讀作 NOH-tee-a，取希臘語 nótia「南風」之意：溫暖在場，卻從不擋路。致敬 Notion 的視覺語言，與 Notion Labs, Inc. 無隸屬關係。*
 
-[English](README.md) · [简体中文](README.zh.md) · **繁體中文** · [日本語](README.ja.md) · [Español](README.es.md)
+[简体中文](README.md) · [English](README.en.md) · **繁體中文** · [日本語](README.ja.md) · [Español](README.es.md)
 
 > **兩件套的一半。** 這是 Lambda23 Notia 的主題，[配套外掛](https://community.obsidian.md/plugins/lambda-notia)補上封面、頁面圖示、屬性 pill 和自動隱藏的介面欄。兩半各自能用，裝齊才是完整的 Notia。
 

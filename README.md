@@ -1,109 +1,82 @@
 # Lambda23 Notia
 
-*Notia — pronounced NOH-tee-a, after the Greek nótia, the warm south wind: present, but never in your way. A tribute to Notion's visual language; not affiliated with Notion Labs, Inc.*
+*Notia，读作 NOH-tee-a，取希腊语 nótia「南风」之意：温暖在场，却从不挡路。致敬 Notion 的视觉语言，与 Notion Labs, Inc. 无隶属关系。*
 
-**English** · [简体中文](README.zh.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · [Español](README.es.md)
+**简体中文** · [English](README.en.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · [Español](README.es.md)
 
-> **One of a pair.** This is the theme half of Lambda23 Notia; the [companion plugin](https://community.obsidian.md/plugins/lambda-notia) adds covers, page icons, property pills and auto-hiding bars. Each half works on its own — install both for the full Notia.
+> **两件套的一半。** 这是 Lambda23 Notia 的主题，[配套插件](https://community.obsidian.md/plugins/lambda-notia)补上封面、页面图标、属性 pill 和自动隐藏的界面栏。两半各自能用，装齐才是完整的 Notia。
 
-![Notia: a Bases table restyled to read like a database page, with status, priority and tag pills](screenshots/main.png)
+![Notia：Bases 表格被重塑成数据库页面，status、priority 与标签都是彩色 pill](screenshots/main.png)
 
-*The image above is a Bases table under Notia — native Bases,
-restyled so it reads like a page. What the theme alone does is listed
-below.*
+> 上图是 Notia 下的 Bases 表格视图——原生 Bases 换上新装，读起来像一页数据库。主题单独的功能见下文列表。
 
-I wanted my vault to feel like a page, not a cockpit. Notia is the
-theme I built for that: a clean neutral-grey sidebar with white-card tabs, a centred 708px column,
-quiet hovers, and database tables and kanban boards that read like
-pages instead of spreadsheets. It is a tribute to Notion's visual
-language — and not affiliated with Notion Labs, Inc.
+我想让自己的库像一页纸，而不是驾驶舱。Notia 就是我为此做的主题：
+干净的中性灰侧栏与白卡标签页、居中的 708px 栏宽、安静的悬停态，数据库表格和看板读起来像页面，
+不像电子表格。它致敬 Notion 的视觉语言，与 Notion Labs, Inc. 无关联。
 
-My rule for everything I ship: as native, elegant and invisible as
-possible, and never in your way. Notia is pure CSS. No assets, no
-fonts to download, no settings plugin required. Install it, and the
-default is already the experience I use every day.
+我做所有东西的原则：尽可能原生、优雅、基本无感，绝不挡路。Notia 是
+纯 CSS，没有素材、不用下载字体、不依赖设置插件。装上就是我每天在用的
+默认体验，零配置。
 
-![Demo](screenshots/demo.gif)
+![演示](screenshots/demo.gif)
 
-## Plugin highlights
+## 插件亮点功能
 
-A theme can only paint, so these two live in the companion
-[Lambda23 Notia](https://community.obsidian.md/plugins/lambda-notia) plugin —
-a separate install, and the theme works fine without it. I put them up
-front because they are the part people ask about.
+主题只能上色，所以这两个功能在配套插件
+[Lambda23 Notia](https://community.obsidian.md/plugins/lambda-notia) 里——
+需要另外安装，主题单独用也完全没问题。把它们放前面，是因为大家最常问的
+就是这两个。
 
-### ✨ Let Jev pick your emoji
+### ✨ 让 Jev 帮你挑 emoji
 
-![Pick for me suggesting emoji candidates in the icon picker](screenshots/listing/listing-auto-emoji.png)
+![图标选择器里「帮我选」给出的 emoji 候选](screenshots/listing/listing-auto-emoji.png)
 
-Choosing an icon is the kind of small decision I kept putting off, so Jev
-picks instead. Jev is System One's fast decision model, and the plugin is
-tuned for it by default. Open a page's icon, tap **✨ Pick for
-me**, and it reads the note — how much is up to you — and offers a short
-ranked list from a curated set of about 250 emoji. Tap one, hit Apply,
-done. If more candidates came back, **Other options** pages through them
-without a second request.
+挑图标这种小事我老是拖着，于是让 Jev 来挑。Jev 是 System One 的快速决策模型，插件默认就按它调。打开页面图标，点
+**✨ 帮我选**，它会读这篇笔记——读多少你说了算——从我精选的约 250 个
+emoji 里给出一个排好序的短名单。点一个、按应用，就完了。如果返回的候选
+更多，「换一批」可以翻页看，不用再发一次请求。
 
-- **Off by default, bring your own endpoint**: you supply the address (System One, or any OpenAI-compatible chat endpoint — a local model server works too), the model name and your API key. Whatever your provider charges per call is between you and them.
-- **Where the key lives**: on Obsidian 1.11.4 or newer, in Obsidian's Keychain; on older versions, in the plugin's data file instead, and the settings page tells you so.
-- **Address format**: a remote endpoint has to be https — plain http only works for a local server (localhost / 127.0.0.1). For an OpenAI-compatible endpoint, give me a base URL ending in `/v1` (I append `/chat/completions`) or the full `…/chat/completions` address; a bare host gets `/v1/chat/completions` appended, so a provider whose path follows neither shape won't work.
-- **Confirmed before anything is sent**: nothing goes out until you tap the button, and the first tap shows the scope and the destination address before anything leaves; change the scope or the URL and it asks again.
-- **Three scopes**: title and properties; that plus the outline and first 800 characters (the default); or up to 8,000 characters of body. Properties that look sensitive (keys, tokens, passwords) are always left out.
-- **Useful even if you never turn it on**: the picker is still the full system emoji set, with categories, search (English names, plus Chinese keywords for the common set) and a shuffle button.
+- **默认关闭，接口自备**：填自己的服务地址（System One，或任何 OpenAI 兼容的聊天接口，本地模型服务也行）、模型名和 API Key。接口怎么收费是你和服务商之间的事。
+- **Key 存哪里**：Obsidian 1.11.4 及以上存在钥匙串里；更旧的版本没有钥匙串，Key 会存在插件的数据文件里，设置页会明确提醒你。
+- **地址格式**：远程接口必须用 https，http 只允许连本地服务（localhost / 127.0.0.1）。OpenAI 兼容接口请填以 `/v1` 结尾的 Base URL（我会拼上 `/chat/completions`），或直接填完整的 `…/chat/completions` 地址；只填域名的话我会拼 `/v1/chat/completions`，路径不符合这两种形状的服务商用不了。
+- **发送前先确认**：不点按钮什么都不会发；第一次点会先显示将要发送的范围和目标地址，确认了才发，改了发送范围或地址会重新问。
+- **范围三档**：标题和属性；再加上大纲和正文前 800 字（默认）；或正文最多 8000 字。看起来敏感的属性（密钥、token、密码之类）永远不发。
+- **不开也能用**：就算你永远不开它，选择器本身也是完整的系统 emoji 集，有分类、搜索（英文名，常用集还带中文关键词）和随机按钮。
 
-### 🎨 Generate the cover you want
+### 🎨 生成你想要的封面
 
-![The Custom cover generator with live preview, styles and palettes](screenshots/listing/listing-custom-cover.png)
+![自定义封面生成器：实时预览、风格与配色](screenshots/listing/listing-custom-cover.png)
 
-I didn't want a folder of cover images to sync and go stale, so covers
-can be generated instead. In the cover picker's **Custom** tab you get a
-live preview and a full set of controls: 12 styles (hills, waves, contour, arch,
-night sky, dots, ridge, blobs, gradient, grid, bauhaus, flow), 12
-palettes or your own three colours, a seed with a shuffle button,
-density / undulation / scale / shift sliders, ratio and corner radius,
-grain, vignette and sun-or-moon toggles, and an optional title and
-subtitle with their own font, position, colour, size, spacing, backing
-plate and shadow.
+我不想维护一个会同步、会过期的封面图文件夹，所以封面可以现生成。封面
+选择器的「自定义」页签里有实时预览和控件也齐：12 种风格（山丘、
+波浪、等高线、拱门、夜空、圆点、山脊、色块、渐变、网格、包豪斯、
+流线），12 套配色或你自己的三色，种子加随机按钮，密度 / 起伏 / 缩放 /
+平移滑杆，比例和圆角，颗粒、暗角、太阳/月亮开关，还有可选的标题与
+副标题（字体、位置、颜色、字号、字距、底板、阴影都能调）。
 
-What gets saved is one line of frontmatter —
-`cover: "notia-cover:style=hills;palette=warm;seed=…"` — and the plugin
-re-renders it locally as SVG every time the page opens. No image file,
-no network, works offline; the same seed always makes the same cover,
-and it syncs like any other line of text. One thing to know: only
-this plugin knows how to draw that line, so without the plugin the
-cover simply doesn't render — your note itself is untouched either way.
+存下来的只是 frontmatter 里的一行——
+`cover: "notia-cover:style=hills;palette=warm;seed=…"`——每次打开页面，
+插件在本地把它重新渲染成 SVG。没有图片文件、不联网、离线可用；同一种子
+永远同一张图，同步时就是一行普通文本。有一点先说清：只有这个插件认识这
+一行，没有插件时封面就不会显示——笔记本身不受任何影响。
 
-## What the theme alone does
+## 你会得到什么
 
-- Editor and reading view that match: type scale, lists, to-dos,
-  quotes, callouts, code, tables, properties, embeds, Canvas.
-- Properties you can tell apart at a glance: tags carry their `#`,
-  aliases are dashed outlines, list values are tinted, links read as
-  links.
-- Bases as a database: 42px table rows, a composed list view, kanban
-  columns, gallery cards —
-  styling the native Bases, not replacing it.
-- Light and dark with the same structure, desktop and mobile with the
-  same care. Chinese text gets PingFang first.
-- Your Markdown stays plain Markdown. Nothing here locks your notes
-  into a format only this theme understands.
+- 编辑态与阅读态一致：字阶、列表、待办、引用、标注、代码、表格、属性、
+  嵌入、Canvas 全覆盖。
+- 属性一眼可分：tags 带 `#`，aliases 是虚线描边，列表值有色，链接像链接。
+- Bases 像数据库：42px 行高、看板列、画廊卡片——骑原生 Bases，
+  不自建数据库。
+- 明暗结构一致，桌面移动同等用心。中文优先 PingFang。
+- Markdown 永远是纯 Markdown，不绑架你的笔记。
 
-![Bases table](screenshots/notia-bases-table.png)
-![Properties](screenshots/notia-properties.png)
-![Dark mode](screenshots/notia-dark.png)
-![Mobile](screenshots/notia-mobile.png)
+## 配套插件
 
-## The plugin
-
-A theme can only paint. For what CSS can't do — page covers
-and icons, semantic property colours, block handles, a block slash
-menu, chrome that hides until you reach for it — I
-made the companion plugin [Lambda23 Notia](https://community.obsidian.md/plugins/lambda-notia) ([GitHub](https://github.com/lambda23kimi/lambda23-notia)).
-Theme and plugin are installed separately and each works on its own;
-together they are one experience with zero third-party dependencies.
-All switches live in the plugin's settings, in your app language.
-
-With the plugin, a page header is just frontmatter:
+主题只能上色。页面封面与图标、属性语义色、块手柄、
+块斜杠菜单（支持中文别名）、悬浮唤出的隐藏栏这些主题做不到的，我做了配套插件
+[Lambda23 Notia](https://community.obsidian.md/plugins/lambda-notia) ([GitHub](https://github.com/lambda23kimi/lambda23-notia))。
+主题与插件分别安装、各自独立可用；合在一起是一个零第三方依赖的体验。
+所有开关都在插件设置里，跟随 App 语言。
 
 ```yaml
 ---
@@ -111,25 +84,14 @@ cover: gradient-dawn
 icon: 🚀
 status: In progress
 priority: High
-categories: [Product, Design]
-tags: [launch]
 ---
 ```
 
-`cover:` also accepts a vault image path (`assets/cover.png`) or an
-https image URL; `icon:` accepts an emoji, short text or an image.
-Cover preset tokens (13 gradients like `gradient-dawn`, plus quiet
-patterns like `pattern-dots`, `pattern-grid`, `pattern-hills`) are plain text in
-your frontmatter — uninstalling leaves harmless text behind.
+渐变 token（`gradient-dawn` 等）只是 frontmatter 纯文本，卸载无害。性能（5002 篇库、交替顺序两轮中位）：主题+插件打开 4200 行长文 69ms、仅主题 49ms、默认 64ms；打字与滚动无可测差异。
 
-## Performance
+## 安装
 
-Measured on a 5,002-note vault (Obsidian 1.16, Linux VM, 1.5 shared
-CPU), alternating config order across rounds, medians reported:
-opening a 4,200-line note took a median 69 ms with theme+plugin vs 49 ms theme-only and 64 ms default; typing (~31 ms) and scroll frame median (16.7 ms) were unchanged within noise; switching notes cost about +4 ms over theme-only, and opening a Bases view about +38 ms. (Measured on an earlier build; the current build has not been re-benchmarked yet.) The plugin is not free on page open — it is just small, and it never touches typing or scrolling.
+设置 → 外观 → 主题 → 管理 → 搜索 **Lambda23 Notia** → 安装并使用。
+需要 Obsidian 1.9+（Bases 需要）。
 
-## Install
-
-Settings → Appearance → Themes → Manage → search **Lambda23 Notia** → Install and use. Obsidian 1.9+ (Bases needs it).
-
-Questions or ideas: GitHub Discussions is open on the repo. GPL-3.0.
+问题与想法欢迎到 GitHub Discussions。GPL-3.0。
