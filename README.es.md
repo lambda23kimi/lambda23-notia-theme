@@ -4,6 +4,8 @@
 
 [English](README.md) · [简体中文](README.zh.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · **Español**
 
+> **Una mitad de la pareja.** Este es el tema de Lambda23 Notia; el [plugin compañero](https://community.obsidian.md/plugins/lambda-notia) añade portadas, iconos de página, pastillas de propiedades y barras que se ocultan solas. Cada mitad funciona sola: instala ambas para el Notia completo.
+
 ![Notia: una tabla de Bases que se lee como una página de base de datos, con pastillas de status, priority y etiquetas](screenshots/main.png)
 
 > La imagen de arriba es una tabla de Bases con Notia: el Bases nativo, con un aspecto que se lee como una página. Las funciones del tema solo están en la lista siguiente.

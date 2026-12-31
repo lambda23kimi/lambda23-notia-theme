@@ -4,6 +4,8 @@
 
 [English](README.md) · [简体中文](README.zh.md) · [繁體中文](README.zh-TW.md) · **日本語** · [Español](README.es.md)
 
+> **ペアの片方です。** これは Lambda23 Notia のテーマで、[相方のプラグイン](https://community.obsidian.md/plugins/lambda-notia)がカバー、ページアイコン、プロパティピル、自動で隠れるバーを加えます。片方だけでも使えますが、そろって完全な Notia になります。
+
 ![Notia：データベースページのように読める Bases テーブル。status、priority、タグはカラーピル](screenshots/main.png)
 
 > 上の画像は Notia での Bases テーブル表示です——ネイティブ Bases を、ページのように読める見た目に整えたものです。テーマ単体の機能は下記リストです。

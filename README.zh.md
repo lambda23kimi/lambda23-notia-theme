@@ -4,6 +4,8 @@
 
 [English](README.md) · **简体中文** · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · [Español](README.es.md)
 
+> **两件套的一半。** 这是 Lambda23 Notia 的主题，[配套插件](https://community.obsidian.md/plugins/lambda-notia)补上封面、页面图标、属性 pill 和自动隐藏的界面栏。两半各自能用，装齐才是完整的 Notia。
+
 ![Notia：Bases 表格被重塑成数据库页面，status、priority 与标签都是彩色 pill](screenshots/main.png)
 
 > 上图是 Notia 下的 Bases 表格视图——原生 Bases 换上新装，读起来像一页数据库。主题单独的功能见下文列表。

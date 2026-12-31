@@ -4,6 +4,8 @@
 
 **English** · [简体中文](README.zh.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · [Español](README.es.md)
 
+> **One of a pair.** This is the theme half of Lambda23 Notia; the [companion plugin](https://community.obsidian.md/plugins/lambda-notia) adds covers, page icons, property pills and auto-hiding bars. Each half works on its own — install both for the full Notia.
+
 ![Notia: a Bases table restyled to read like a database page, with status, priority and tag pills](screenshots/main.png)
 
 *The image above is a Bases table under Notia — native Bases,
