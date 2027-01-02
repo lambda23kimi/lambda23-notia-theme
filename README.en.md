@@ -6,7 +6,7 @@
 
 > **One of a pair.** This is the theme half of Lambda23 Notia; the [companion plugin](https://community.obsidian.md/plugins/lambda-notia) adds covers, page icons, property pills and auto-hiding bars. Each half works on its own — install both for the full Notia.
 >
-> Theme and plugin share one version number — current pair: 0.6.0. Update both together.
+> Theme and plugin share one version number — current pair: 0.7.0. Update both together.
 
 ![Notia: a Bases table restyled to read like a database page, with status, priority and tag pills](screenshots/main.png)
 

@@ -6,7 +6,7 @@
 
 > **兩件套的一半。** 這是 Lambda23 Notia 的主題，[配套外掛](https://community.obsidian.md/plugins/lambda-notia)補上封面、頁面圖示、屬性 pill 和自動隱藏的介面欄。兩半各自能用，裝齊才是完整的 Notia。
 >
-> 主題和外掛共用一個版本號，目前配套版本 0.6.0，建議一起更新。
+> 主題和外掛共用一個版本號，目前配套版本 0.7.0，建議一起更新。
 
 ![Notia：Bases 表格被重塑成資料庫頁面，status、priority 與標籤都是彩色 pill](screenshots/main.png)
 
