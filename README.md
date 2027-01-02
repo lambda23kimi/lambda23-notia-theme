@@ -6,7 +6,7 @@
 
 > **两件套的一半。** 这是 Lambda23 Notia 的主题，[配套插件](https://community.obsidian.md/plugins/lambda-notia)补上封面、页面图标、属性 pill 和自动隐藏的界面栏。两半各自能用，装齐才是完整的 Notia。
 >
-> 主题和插件共用一个版本号，当前配套版本 0.7.1，建议一起更新。
+> 主题和插件共用一个版本号，当前配套版本 0.8.0，建议一起更新。
 
 ![Notia：Bases 表格被重塑成数据库页面，status、priority 与标签都是彩色 pill](screenshots/main.png)
 
@@ -87,7 +87,7 @@ priority: High
 
 封面就是 frontmatter 里的一行，卸载无害。性能（5002 篇库、交替顺序两轮中位）：主题+插件打开 4200 行长文 69ms、仅主题 49ms、默认 64ms；打字与滚动无可测差异。
 
-## 安装
+## 安装 · Installation
 
 设置 → 外观 → 主题 → 管理 → 搜索 **Lambda23 Notia** → 安装并使用。
 需要 Obsidian 1.9+（Bases 需要）。

@@ -1098,7 +1098,6 @@ body .workspace .mod-sidedock .workspace-tab-header-inner-icon .svg-icon {
 body .workspace .mod-root .workspace-tabs .workspace-tab-header-container-inner {
   gap: 6px;
   align-items: center;
-  height: 32px;
   margin: 0;
   padding: 0;
   /* Scroll horizontally when tabs overflow (min-width on each tab
